@@ -239,3 +239,17 @@ dialog.lightbox .lightbox-close {
 .ferramenta textarea { font-family: var(--pico-font-family-monospace); font-size: .875rem; }
 .tool-output dt { color: var(--pico-muted-color); font-size: .875rem; }
 .tool-output dd { margin: 0 0 .5rem; font-family: var(--pico-font-family-monospace); overflow-wrap: anywhere; }
+
+/* Detector de caracteres invisíveis */
+.marked-text {
+  white-space: pre-wrap;
+  max-height: 20rem;
+  overflow: auto;
+  margin-bottom: var(--pico-spacing);
+}
+.marked-text mark {
+  font-size: .75em;
+  padding: 0 .2em;
+  border-radius: .2em;
+  white-space: nowrap;
+}

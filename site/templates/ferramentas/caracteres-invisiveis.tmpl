@@ -1,0 +1,57 @@
+<section class="ferramenta">
+  <nav aria-label="breadcrumb">
+    <ul>
+      <li><a href="/ferramentas">Ferramentas</a></li>
+      <li>{{.Title}}</li>
+    </ul>
+  </nav>
+  <h2>{{.Title}}</h2>
+  <p>{{.Description}}</p>
+  <label for="texto">Texto</label>
+  <textarea id="texto" rows="8" spellcheck="false" placeholder="Cole aqui o texto copiado do banco, de uma página, de um PDF..."></textarea>
+  <fieldset>
+    <label><input type="checkbox" id="mostrar-comuns"> Mostrar também tabs e quebras de linha</label>
+    <label><input type="checkbox" id="trocar-tipograficos"> Na limpeza, converter aspas e hífens tipográficos para os simples (<code>“ ” ‘ ’ – —</code>)</label>
+  </fieldset>
+  <div class="tool-actions">
+    <button type="button" class="secondary outline" id="limpar">Limpar</button>
+  </div>
+
+  <article class="tool-result">
+    <small>Caracteres suspeitos encontrados</small>
+    <output class="result" id="total">0</output>
+    <p><small id="status">Cole um texto para analisar.</small></p>
+  </article>
+
+  <div id="detalhes" hidden>
+    <h3>Texto marcado</h3>
+    <p><small>Cada caractere suspeito aparece destacado, na posição em que está no texto.</small></p>
+    <pre class="marked-text" id="marcado"></pre>
+
+    <h3>Resumo por tipo</h3>
+    <div class="overflow-auto">
+      <table>
+        <thead><tr><th>Código</th><th>Nome</th><th>Qtd.</th><th>O que causa</th></tr></thead>
+        <tbody id="resumo"></tbody>
+      </table>
+    </div>
+
+    <h3>Posições</h3>
+    <div class="overflow-auto">
+      <table>
+        <thead><tr><th>Linha:coluna</th><th>Código</th><th>Nome</th></tr></thead>
+        <tbody id="posicoes"></tbody>
+      </table>
+    </div>
+    <p><small id="posicoes-nota"></small></p>
+
+    <h3>Texto limpo</h3>
+    <p><small>Remove os caracteres invisíveis, troca espaços estranhos por espaço normal e separadores de linha por quebra de linha. Emojis compostos são preservados.</small></p>
+    <textarea id="resultado" rows="6" readonly></textarea>
+    <div class="tool-actions">
+      <button type="button" data-copy="#resultado">Copiar texto limpo</button>
+    </div>
+  </div>
+  <noscript><p>Esta ferramenta precisa de JavaScript.</p></noscript>
+</section>
+<script src="/js/ferramentas/caracteres-invisiveis.js"></script>

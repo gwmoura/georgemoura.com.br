@@ -75,6 +75,13 @@ var tools = []Tool{
 		Link:        "/ferramentas/contador-de-caracteres",
 		FriendlyId:  "contador-de-caracteres",
 	},
+	{
+		Title:       "Detector de caracteres invisíveis",
+		Description: "Cole um texto e encontre caracteres invisíveis, espaços estranhos e aspas tipográficas que quebram consultas, CSVs e comparações. Veja onde estão e limpe o texto.",
+		Keywords:    "caracteres invisíveis,zero width space,nbsp,bom,unicode,limpar texto,caracteres ocultos",
+		Link:        "/ferramentas/caracteres-invisiveis",
+		FriendlyId:  "caracteres-invisiveis",
+	},
 }
 
 // IPPage - dados da página Meu IP
