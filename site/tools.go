@@ -68,6 +68,13 @@ var tools = []Tool{
 		Link:        "/ferramentas/decodificador-jwt",
 		FriendlyId:  "decodificador-jwt",
 	},
+	{
+		Title:       "Contador de caracteres",
+		Description: "Conte os caracteres de um texto de duas formas: os que você enxerga e o tamanho real em bytes. Entenda por que \"a\" e \"á\" pesam diferente.",
+		Keywords:    "contador de caracteres,contar caracteres,bytes,utf-8,unicode,code points,contador de palavras",
+		Link:        "/ferramentas/contador-de-caracteres",
+		FriendlyId:  "contador-de-caracteres",
+	},
 }
 
 // IPPage - dados da página Meu IP

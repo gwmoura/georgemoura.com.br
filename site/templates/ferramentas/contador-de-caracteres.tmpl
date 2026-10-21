@@ -1,0 +1,59 @@
+<section class="ferramenta">
+  <nav aria-label="breadcrumb">
+    <ul>
+      <li><a href="/ferramentas">Ferramentas</a></li>
+      <li>{{.Title}}</li>
+    </ul>
+  </nav>
+  <h2>{{.Title}}</h2>
+  <p>{{.Description}}</p>
+  <label for="texto">Texto</label>
+  <textarea id="texto" rows="10" spellcheck="false" placeholder="Cole ou digite o seu texto aqui. Ex.: ação, coração, 👍"></textarea>
+  <div class="tool-actions">
+    <button type="button" class="secondary outline" id="limpar">Limpar</button>
+  </div>
+
+  <h3>Contagem 1: o que você enxerga</h3>
+  <div class="grid">
+    <article class="tool-result">
+      <small>Caracteres visíveis</small>
+      <output class="result" id="visiveis">0</output>
+      <p><small>Cada símbolo que aparece na tela conta 1, não importa o acento. <code>c</code> e <code>ç</code> valem 1 cada, e um emoji também vale 1. Espaços e quebras de linha entram na conta.</small></p>
+    </article>
+    <article class="tool-result">
+      <small>Visíveis sem espaços</small>
+      <output class="result" id="sem-espacos">0</output>
+      <p><small>A mesma contagem, mas ignorando espaços, tabs e quebras de linha. Ou seja, só letras, números, pontuação e símbolos.</small></p>
+    </article>
+  </div>
+
+  <h3>Contagem 2: o tamanho real</h3>
+  <div class="grid">
+    <article class="tool-result">
+      <small>Bytes (UTF-8)</small>
+      <output class="result" id="bytes">0</output>
+      <p><small>O espaço que o texto ocupa ao ser salvo ou enviado. Letras sem acento usam 1 byte; <code>á</code> e <code>ç</code> usam 2; <code>€</code> usa 3; emojis usam 4. É o que vale para limites de banco de dados, SMS e APIs.</small></p>
+    </article>
+    <article class="tool-result">
+      <small>Code points Unicode</small>
+      <output class="result" id="codepoints">0</output>
+      <p><small>Quantos números do Unicode formam o texto. Costuma ser igual aos visíveis, mas difere quando um símbolo é montado com várias peças, como <code>á</code> escrito como <code>a</code> + acento solto, ou emojis compostos (👨‍👩‍👧 são 5).</small></p>
+    </article>
+  </div>
+
+  <h3>Extras</h3>
+  <div class="grid">
+    <article class="tool-result">
+      <small>Palavras</small>
+      <output class="result" id="palavras">0</output>
+      <p><small>Sequências de caracteres separadas por espaço, tab ou quebra de linha.</small></p>
+    </article>
+    <article class="tool-result">
+      <small>Linhas</small>
+      <output class="result" id="linhas">0</output>
+      <p><small>Quantidade de linhas, contando cada quebra de linha. Texto vazio tem 0.</small></p>
+    </article>
+  </div>
+  <noscript><p>Esta ferramenta precisa de JavaScript.</p></noscript>
+</section>
+<script src="/js/ferramentas/contador-de-caracteres.js"></script>
