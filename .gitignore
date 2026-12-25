@@ -32,3 +32,4 @@ _testmain.go
 *.out
 site/vendor/
 images/*
+podcast/*

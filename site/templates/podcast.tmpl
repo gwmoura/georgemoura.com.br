@@ -9,7 +9,6 @@
           <svg class="icon icon-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
           Feed RSS
         </a>
-        <a href="{{.MuseURL}}" target="_blank" rel="noopener" role="button" class="secondary outline">Ouvir no Muse</a>
       </div>
     </div>
   </article>
@@ -21,7 +20,6 @@
       {{range .Apps}}
         <a href="{{.URL}}" role="button" class="secondary outline">{{.Name}}</a>
       {{end}}
-      <a href="{{.MuseURL}}" target="_blank" rel="noopener" role="button" class="secondary outline">Muse</a>
     </div>
 
     <label for="podcast-feed-url">Ou adicione o feed RSS manualmente no seu player:</label>
@@ -55,7 +53,7 @@
       {{end}}
     {{else if .LoadError}}
       <article>
-        <p>Não foi possível carregar os episódios agora. Você ainda pode ouvir e assinar diretamente pelo <a href="{{.FeedURL}}" target="_blank" rel="noopener">feed RSS</a> ou pela <a href="{{.MuseURL}}" target="_blank" rel="noopener">página no Muse</a>.</p>
+        <p>Não foi possível carregar os episódios agora. Você ainda pode acessar diretamente o <a href="{{.FeedURL}}" target="_blank" rel="noopener">feed RSS</a>.</p>
       </article>
     {{else}}
       <p>Nenhum episódio publicado ainda. Assine o feed RSS para ser avisado quando sair o primeiro!</p>

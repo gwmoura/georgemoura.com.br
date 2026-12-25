@@ -95,6 +95,8 @@ func setRoutes() {
 	MyInstance.Get("/cv", showCVPage)
 	MyInstance.Get("/feed", pageFeed)
 	MyInstance.Get("/podcast", podcast)
+	MyInstance.Get("/podcast/", podcast)
+	MyInstance.Get("/podcast/feed.xml", podcastFeed)
 	MyInstance.Get("/natal", natal)
 	MyInstance.Get("/ferramentas", ferramentas)
 	MyInstance.Get("/ferramentas/meu-ip", meuIP)

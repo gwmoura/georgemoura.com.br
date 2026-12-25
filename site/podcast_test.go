@@ -2,7 +2,6 @@ package main
 
 import (
 	"net/http"
-	"net/http/httptest"
 	"strings"
 	"testing"
 )
@@ -34,7 +33,7 @@ const samplePodcastRSS = `<?xml version="1.0" encoding="UTF-8"?>
 </rss>`
 
 func TestParsePodcastRSS(t *testing.T) {
-	feedURL := "https://example.com/feed.xml"
+	feedURL := "https://georgemoura.com.br/podcast/feed.xml"
 	page, err := parsePodcastRSS([]byte(samplePodcastRSS), feedURL)
 	if err != nil {
 		t.Fatalf("unexpected error parsing RSS: %v", err)
@@ -74,7 +73,7 @@ func TestFormatPodcastDuration(t *testing.T) {
 		{"1064", "17:44"},
 		{"615", "10:15"},
 		{"3661", "1:01:01"},
-		{"12:34", "12:34"},
+		{"18:04", "18:04"},
 		{"", ""},
 		{"invalid", ""},
 		{"0", ""},
@@ -86,52 +85,47 @@ func TestFormatPodcastDuration(t *testing.T) {
 	}
 }
 
-func TestPodcastRoute(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/rss+xml")
-		_, _ = w.Write([]byte(samplePodcastRSS))
-	}))
-	defer srv.Close()
-
-	origURL := podcastFeedURL
-	podcastFeedURL = srv.URL
-	podcastCacheMu.Lock()
-	podcastCachedPage = nil
-	podcastCacheMu.Unlock()
-	defer func() {
-		podcastFeedURL = origURL
-		podcastCacheMu.Lock()
-		podcastCachedPage = nil
-		podcastCacheMu.Unlock()
-	}()
-
-	response := DoRequest("GET", "/podcast")
-	if response.Code != http.StatusOK {
-		t.Fatalf("expected 200, got %d: %s", response.Code, response.Body.String())
-	}
-	body := response.Body.String()
-	if strings.Contains(body, "ZgotmplZ") {
-		t.Fatal("rendered HTML contains ZgotmplZ (escaped deep link URL)")
-	}
-	for _, expected := range []string{
-		"Deploy de Segunda com George Moura",
-		"Episódio 2",
-		"https://example.com/ep2.mp3",
-		"17:44",
-		"Apple Podcasts",
-		"Pocket Casts",
-		"Overcast",
-		"Castro",
-		"AntennaPod",
-		"podcast://",
-		"pktc://subscribe/",
-		"overcast://x-callback-url/add?url=",
-		"castro://subscribe/",
-		"https://antennapod.org/deeplink/subscribe/?url=",
-		srv.URL,
-	} {
-		if !strings.Contains(body, expected) {
-			t.Fatalf("expected response body to contain %q", expected)
+func TestPodcastRouteAndFeed(t *testing.T) {
+	for _, path := range []string{"/podcast", "/podcast/"} {
+		response := DoRequest("GET", path)
+		if response.Code != http.StatusOK {
+			t.Fatalf("GET %s expected 200, got %d: %s", path, response.Code, response.Body.String())
 		}
+		body := response.Body.String()
+		if strings.Contains(body, "ZgotmplZ") {
+			t.Fatalf("GET %s rendered HTML contains ZgotmplZ", path)
+		}
+		for _, expected := range []string{
+			"Deploy de Segunda com George Moura",
+			"2026-W52",
+			"https://storage.googleapis.com/george-moura-site.appspot.com/podcast/capa.jpg",
+			"https://storage.googleapis.com/george-moura-site.appspot.com/podcast/episodios/2026-w52.mp3",
+			"18:04",
+			"Apple Podcasts",
+			"Pocket Casts",
+			"Overcast",
+			"Castro",
+			"AntennaPod",
+			"podcast://georgemoura.com.br/podcast/feed.xml",
+			"pktc://subscribe/georgemoura.com.br/podcast/feed.xml",
+			"overcast://x-callback-url/add?url=https%3A%2F%2Fgeorgemoura.com.br%2Fpodcast%2Ffeed.xml",
+			"castro://subscribe/georgemoura.com.br/podcast/feed.xml",
+			"https://antennapod.org/deeplink/subscribe/?url=https%3A%2F%2Fgeorgemoura.com.br%2Fpodcast%2Ffeed.xml",
+		} {
+			if !strings.Contains(body, expected) {
+				t.Fatalf("GET %s expected response body to contain %q", path, expected)
+			}
+		}
+	}
+
+	feedResp := DoRequest("GET", "/podcast/feed.xml")
+	if feedResp.Code != http.StatusOK {
+		t.Fatalf("GET /podcast/feed.xml expected 200, got %d", feedResp.Code)
+	}
+	if ct := feedResp.Header().Get("Content-Type"); !strings.Contains(ct, "application/rss+xml") {
+		t.Fatalf("expected RSS content-type, got %q", ct)
+	}
+	if !strings.Contains(feedResp.Body.String(), "deploy-de-segunda-2026-w52") {
+		t.Fatal("expected feed.xml to contain episode guid")
 	}
 }

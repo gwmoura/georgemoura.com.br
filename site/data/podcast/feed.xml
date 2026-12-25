@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Deploy de Segunda com George Moura</title>
+    <link>https://georgemoura.com.br/podcast/</link>
+    <atom:link href="https://georgemoura.com.br/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Se atualize tomando um cafezinho. Toda segunda de manhã, George Moura e Alice conversam sobre as newsletters técnicas da semana — Ruby, Python, Go, PHP, carreira e engenharia de software — primeiro o panorama geral, depois os detalhes e o porquê de cada assunto importar.</description>
+    <language>pt-BR</language>
+    <copyright>George Moura</copyright>
+    <itunes:author>George Moura</itunes:author>
+    <itunes:summary>Se atualize tomando um cafezinho. Toda segunda de manhã, George Moura e Alice conversam sobre as newsletters técnicas da semana — Ruby, Python, Go, PHP, carreira e engenharia de software.</itunes:summary>
+    <itunes:owner>
+      <itunes:name>George Moura</itunes:name>
+    </itunes:owner>
+    <itunes:image href="https://storage.googleapis.com/george-moura-site.appspot.com/podcast/capa.jpg"/>
+    <image>
+      <url>https://storage.googleapis.com/george-moura-site.appspot.com/podcast/capa.jpg</url>
+      <title>Deploy de Segunda com George Moura</title>
+      <link>https://georgemoura.com.br/podcast/</link>
+    </image>
+    <itunes:category text="Technology"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Deploy de Segunda com George Moura — se atualize tomando um cafezinho · episódio 2026-W52</title>
+      <description>Em 2026 os agentes aprenderam a escrever código; em 2027 o trabalho é provar que ele merece ir para produção. George e Alice passam pelas newsletters da semana — Python, Go, PHP, Ruby, engenharia de software, frontend, nuvem e carreira — incluindo o fim de vida do PHP 8.2 em 31 de dezembro e o fim das correções de segurança do Laravel 12 em fevereiro de 2027.</description>
+      <itunes:summary>Em 2026 os agentes aprenderam a escrever código; em 2027 o trabalho é provar que ele merece produção. Inclui o fim de vida do PHP 8.2 em 31 de dezembro.</itunes:summary>
+      <guid isPermaLink="false">deploy-de-segunda-2026-w52</guid>
+      <pubDate>Thu, 25 Dec 2026 12:00:00 -0300</pubDate>
+      <enclosure url="https://storage.googleapis.com/george-moura-site.appspot.com/podcast/episodios/2026-w52.mp3" length="17338662" type="audio/mpeg"/>
+      <itunes:duration>18:04</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+  </channel>
+</rss>

@@ -4,32 +4,26 @@ import (
 	"encoding/xml"
 	"fmt"
 	"html/template"
-	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"sort"
 	"strconv"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/martini-contrib/render"
 )
 
 const (
-	defaultPodcastFeedURL = "https://muse.ai/podcasts/feed/884649661391627/b89dd0d7-f331-4034-9cea-979b290adc28"
-	podcastMuseURL        = "https://muse.ai/s/deploy-de-segunda-assinar-bxi7k8xzxvxb9xlxh/fo63BXmuwlvYbcexX5wHG5kIBF6b9AGtZLDcKa9o0wg"
-	podcastCoverFallback  = "https://muse.ai/podcasts/media/884649661391627/b89dd0d7-f331-4034-9cea-979b290adc28/cover.png"
-	podcastCacheTTL       = 15 * time.Minute
-	podcastFetchTimeout   = 5 * time.Second
+	defaultPodcastFeedPath = "data/podcast/feed.xml"
+	defaultPodcastFeedURL  = "https://georgemoura.com.br/podcast/feed.xml"
+	podcastCoverFallback   = "https://storage.googleapis.com/george-moura-site.appspot.com/podcast/capa.jpg"
 )
 
 var (
-	podcastFeedURL = defaultPodcastFeedURL
-
-	podcastCacheMu      sync.RWMutex
-	podcastCachedPage   *PodcastPage
-	podcastCacheExpires time.Time
+	podcastFeedPath = defaultPodcastFeedPath
+	podcastFeedURL  = defaultPodcastFeedURL
 )
 
 // PodcastApp - link para assinar o podcast em um aplicativo
@@ -58,7 +52,6 @@ type PodcastPage struct {
 	Link         string
 	PodcastTitle string
 	FeedURL      string
-	MuseURL      string
 	CoverURL     string
 	Apps         []PodcastApp
 	Episodes     []PodcastEpisode
@@ -102,39 +95,27 @@ func podcast(r render.Render) {
 	r.HTML(200, "podcast", page)
 }
 
+func podcastFeed(res http.ResponseWriter) {
+	data, err := os.ReadFile(podcastFeedPath)
+	if err != nil {
+		http.Error(res, "Feed not found", http.StatusNotFound)
+		return
+	}
+	res.Header().Set("Content-Type", "application/rss+xml; charset=utf-8")
+	res.WriteHeader(http.StatusOK)
+	_, _ = res.Write(data)
+}
+
 func getPodcastPage() PodcastPage {
-	podcastCacheMu.RLock()
-	if podcastCachedPage != nil && time.Now().Before(podcastCacheExpires) {
-		cached := *podcastCachedPage
-		podcastCacheMu.RUnlock()
-		return cached
+	data, err := os.ReadFile(podcastFeedPath)
+	if err != nil {
+		return fallbackPodcastPage(podcastFeedURL)
 	}
-	stale := podcastCachedPage
-	podcastCacheMu.RUnlock()
-
-	client := &http.Client{Timeout: podcastFetchTimeout}
-	resp, err := client.Get(podcastFeedURL)
-	if err == nil {
-		defer resp.Body.Close()
-		if resp.StatusCode == http.StatusOK {
-			body, readErr := io.ReadAll(io.LimitReader(resp.Body, 5<<20))
-			if readErr == nil {
-				if parsed, parseErr := parsePodcastRSS(body, podcastFeedURL); parseErr == nil {
-					podcastCacheMu.Lock()
-					podcastCachedPage = &parsed
-					podcastCacheExpires = time.Now().Add(podcastCacheTTL)
-					podcastCacheMu.Unlock()
-					return parsed
-				}
-			}
-		}
+	page, err := parsePodcastRSS(data, podcastFeedURL)
+	if err != nil {
+		return fallbackPodcastPage(podcastFeedURL)
 	}
-
-	if stale != nil {
-		return *stale
-	}
-
-	return fallbackPodcastPage(podcastFeedURL)
+	return page
 }
 
 func fallbackPodcastPage(feedURL string) PodcastPage {
@@ -142,11 +123,10 @@ func fallbackPodcastPage(feedURL string) PodcastPage {
 	return PodcastPage{
 		Title:        "Podcast — " + title,
 		PodcastTitle: title,
-		Description:  "Se atualize tomando um cafezinho. Toda semana, George Moura e Alice conversam sobre as principais novidades de Ruby, Python, Go, PHP, carreira e engenharia de software.",
+		Description:  "Se atualize tomando um cafezinho. Toda segunda de manhã, George Moura e Alice conversam sobre as newsletters técnicas da semana — Ruby, Python, Go, PHP, carreira e engenharia de software.",
 		Keywords:     "podcast,deploy de segunda,tecnologia,programacao,ruby,python,go,php,engenharia de software,carreira",
 		Link:         "/podcast",
 		FeedURL:      feedURL,
-		MuseURL:      podcastMuseURL,
 		CoverURL:     podcastCoverFallback,
 		Apps:         podcastSubscribeApps(feedURL),
 		LoadError:    true,
@@ -210,7 +190,6 @@ func parsePodcastRSS(data []byte, feedURL string) (PodcastPage, error) {
 		Keywords:     "podcast,deploy de segunda,tecnologia,programacao,ruby,python,go,php,engenharia de software,carreira",
 		Link:         "/podcast",
 		FeedURL:      feedURL,
-		MuseURL:      podcastMuseURL,
 		CoverURL:     coverURL,
 		Apps:         podcastSubscribeApps(feedURL),
 		Episodes:     episodes,
