@@ -1,0 +1,64 @@
+<section class="podcast">
+  <article class="podcast-hero">
+    <img src="{{.CoverURL}}" alt="Capa do podcast {{.PodcastTitle}}" class="podcast-cover">
+    <div class="podcast-info">
+      <h1>{{.PodcastTitle}}</h1>
+      <p>{{.Description}}</p>
+      <div class="podcast-hero-actions">
+        <a href="{{.FeedURL}}" target="_blank" rel="noopener" role="button" class="outline">
+          <svg class="icon icon-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+          Feed RSS
+        </a>
+        <a href="{{.MuseURL}}" target="_blank" rel="noopener" role="button" class="secondary outline">Ouvir no Muse</a>
+      </div>
+    </div>
+  </article>
+
+  <section class="podcast-subscribe" aria-labelledby="podcast-subscribe-title">
+    <h2 id="podcast-subscribe-title">Onde assinar</h2>
+    <p>Escolha o seu app de podcast favorito para receber os novos episódios automaticamente:</p>
+    <div class="podcast-apps">
+      {{range .Apps}}
+        <a href="{{.URL}}" role="button" class="secondary outline">{{.Name}}</a>
+      {{end}}
+      <a href="{{.MuseURL}}" target="_blank" rel="noopener" role="button" class="secondary outline">Muse</a>
+    </div>
+
+    <label for="podcast-feed-url">Ou adicione o feed RSS manualmente no seu player:</label>
+    <div class="podcast-feed-row">
+      <input type="url" id="podcast-feed-url" value="{{.FeedURL}}" readonly>
+      <button type="button" data-copy="#podcast-feed-url">Copiar feed</button>
+    </div>
+    <p><small>No Spotify, YouTube Music, Castbox ou qualquer outro agregador que aceite RSS, basta colar o link acima.</small></p>
+  </section>
+
+  <section class="podcast-episodes" aria-labelledby="podcast-episodes-title">
+    <h2 id="podcast-episodes-title">Episódios</h2>
+    {{if .Episodes}}
+      {{range .Episodes}}
+        <article class="podcast-episode">
+          <header>
+            <h3>{{.Title}}</h3>
+            <p class="podcast-meta">
+              {{if .DateLabel}}<time datetime="{{.ISODate}}">{{.DateLabel}}</time>{{end}}
+              {{if and .DateLabel .Duration}} · {{end}}
+              {{if .Duration}}<span>{{.Duration}}</span>{{end}}
+            </p>
+          </header>
+          {{if .Description}}<p>{{.Description}}</p>{{end}}
+          {{if .AudioURL}}
+            <audio controls preload="none" src="{{.AudioURL}}">
+              Seu navegador não suporta reprodução de áudio. <a href="{{.AudioURL}}" target="_blank" rel="noopener">Baixar episódio</a>.
+            </audio>
+          {{end}}
+        </article>
+      {{end}}
+    {{else if .LoadError}}
+      <article>
+        <p>Não foi possível carregar os episódios agora. Você ainda pode ouvir e assinar diretamente pelo <a href="{{.FeedURL}}" target="_blank" rel="noopener">feed RSS</a> ou pela <a href="{{.MuseURL}}" target="_blank" rel="noopener">página no Muse</a>.</p>
+      </article>
+    {{else}}
+      <p>Nenhum episódio publicado ainda. Assine o feed RSS para ser avisado quando sair o primeiro!</p>
+    {{end}}
+  </section>
+</section>
