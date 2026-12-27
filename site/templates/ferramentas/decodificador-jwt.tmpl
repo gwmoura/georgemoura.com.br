@@ -19,5 +19,32 @@
   </div>
   <p><small>A assinatura <strong>não</strong> é verificada: isso exige a chave secreta ou pública de quem emitiu o token. A decodificação acontece toda no seu navegador e o token não é enviado a lugar nenhum.</small></p>
   <noscript><p>Esta ferramenta precisa de JavaScript.</p></noscript>
+
+  <div class="explicacao">
+    <h2>O que é um JWT?</h2>
+    <p>É um token com três partes separadas por ponto: <code>header.payload.assinatura</code>. O header informa o algoritmo, o payload traz os dados e a assinatura permite detectar alterações.</p>
+
+    <h2>O JWT é criptografado?</h2>
+    <p>Normalmente, não. O header e o payload são apenas codificados em base64url, e qualquer pessoa com o token consegue lê-los. Nunca coloque senhas ou dados sigilosos ali.</p>
+
+    <h2>O que significam os campos do JWT?</h2>
+    <div class="overflow-auto">
+      <table>
+        <thead><tr><th>Campo</th><th>Significado</th></tr></thead>
+        <tbody>
+          <tr><td><code>iss</code></td><td>Quem emitiu</td></tr>
+          <tr><td><code>sub</code></td><td>A quem o token se refere</td></tr>
+          <tr><td><code>aud</code></td><td>Para quem foi emitido</td></tr>
+          <tr><td><code>iat</code></td><td>Quando foi emitido</td></tr>
+          <tr><td><code>nbf</code></td><td>A partir de quando vale</td></tr>
+          <tr><td><code>exp</code></td><td>Quando expira</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>As datas são <a href="/ferramentas/timestamp">timestamps Unix</a> em segundos.</p>
+
+    <h2>Decodificar é o mesmo que validar?</h2>
+    <p>Não. Decodificar só mostra o conteúdo. No servidor, verifique sempre a assinatura, o algoritmo esperado, a expiração, o emissor e o destinatário.</p>
+  </div>
 </section>
 <script src="/js/ferramentas/decodificador-jwt.js"></script>

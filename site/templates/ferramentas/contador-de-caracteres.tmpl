@@ -32,7 +32,7 @@
     <article class="tool-result">
       <small>Bytes (UTF-8)</small>
       <output class="result" id="bytes">0</output>
-      <p><small>O espaço que o texto ocupa ao ser salvo ou enviado. Letras sem acento usam 1 byte; <code>á</code> e <code>ç</code> usam 2; <code>€</code> usa 3; emojis usam 4. É o que vale para limites de banco de dados, SMS e APIs.</small></p>
+      <p><small>O espaço que o texto ocupa ao ser salvo ou enviado. Letras sem acento usam 1 byte; <code>á</code> e <code>ç</code> usam 2; <code>€</code> usa 3; emojis costumam usar 4 ou mais. É o que vale para tamanho de arquivos e limites definidos em bytes.</small></p>
     </article>
     <article class="tool-result">
       <small>Code points Unicode</small>
@@ -55,5 +55,34 @@
     </article>
   </div>
   <noscript><p>Esta ferramenta precisa de JavaScript.</p></noscript>
+
+  <div class="explicacao">
+    <h2>Por que a contagem muda de um sistema para outro?</h2>
+    <p>Porque cada um conta uma coisa: símbolos visíveis, code points ou bytes.</p>
+    <div class="overflow-auto">
+      <table>
+        <thead><tr><th>Texto</th><th>Visíveis</th><th>Code points</th><th>Bytes (UTF-8)</th></tr></thead>
+        <tbody>
+          <tr><td>ação</td><td>4</td><td>4</td><td>6</td></tr>
+          <tr><td>€</td><td>1</td><td>1</td><td>3</td></tr>
+          <tr><td>👍</td><td>1</td><td>1</td><td>4</td></tr>
+          <tr><td>👨‍👩‍👧</td><td>1</td><td>5</td><td>18</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Qual contagem devo usar?</h2>
+    <ul>
+      <li><strong>Texto para pessoas:</strong> caracteres visíveis.</li>
+      <li><strong><code>VARCHAR(n)</code> no MySQL:</strong> code points, pois o <code>n</code> conta caracteres, não bytes.</li>
+      <li><strong>Arquivos, rede e limites em bytes:</strong> bytes.</li>
+    </ul>
+
+    <h2>Quantos caracteres cabem em um SMS?</h2>
+    <p>O SMS tem regra própria: são 160 caracteres no alfabeto básico (GSM-7) e 70 quando há algum caractere fora dele, como um emoji.</p>
+
+    <h2>Por que o length do JavaScript dá outro número?</h2>
+    <p>Porque ele conta unidades UTF-16. <code>"👍".length</code> é 2.</p>
+  </div>
 </section>
 <script src="/js/ferramentas/contador-de-caracteres.js"></script>

@@ -53,5 +53,33 @@
     </div>
   </div>
   <noscript><p>Esta ferramenta precisa de JavaScript.</p></noscript>
+
+  <div class="explicacao">
+    <h2>O que são caracteres invisíveis?</h2>
+    <p>São caracteres Unicode que existem no texto, mas não aparecem na tela ou parecem um espaço comum. Por causa deles, dois textos visualmente iguais podem ser diferentes para o computador.</p>
+
+    <h2>De onde eles vêm?</h2>
+    <p>Quase sempre de copiar e colar de páginas web, PDFs, Word, planilhas e aplicativos de mensagem.</p>
+    <div class="overflow-auto">
+      <table>
+        <thead><tr><th>Código</th><th>Nome</th><th>Problema comum</th></tr></thead>
+        <tbody>
+          <tr><td>U+00A0</td><td>Espaço não separável (NBSP)</td><td>O <code>TRIM</code> do MySQL não remove</td></tr>
+          <tr><td>U+200B</td><td>Zero-width space</td><td>Faz a comparação falhar sem pista visual</td></tr>
+          <tr><td>U+FEFF</td><td>BOM</td><td>Estraga o nome da primeira coluna do CSV</td></tr>
+          <tr><td>U+201C e U+201D</td><td>Aspas curvas</td><td>Causam erro de sintaxe em SQL e código</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Como encontrar caracteres invisíveis no MySQL?</h2>
+    <pre><code>SELECT id, nome, HEX(nome)
+FROM clientes
+WHERE HEX(nome) REGEXP '^(..)*(C2A0|E2808B|EFBBBF)';</code></pre>
+    <p>A consulta procura NBSP, zero-width space e BOM em colunas <code>utf8mb4</code>. Troque <code>clientes</code> e <code>nome</code> pela sua tabela e coluna.</p>
+
+    <h2>Posso remover todos os caracteres invisíveis?</h2>
+    <p>Nem sempre. Emojis como 👨‍👩‍👧 usam um caractere invisível para unir as partes. Esta ferramenta preserva esses casos.</p>
+  </div>
 </section>
 <script src="/js/ferramentas/caracteres-invisiveis.js"></script>

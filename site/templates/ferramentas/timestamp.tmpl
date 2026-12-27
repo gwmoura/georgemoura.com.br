@@ -27,5 +27,33 @@
     </article>
   </div>
   <noscript><p>Esta ferramenta precisa de JavaScript.</p></noscript>
+
+  <div class="explicacao">
+    <h2>O que é timestamp Unix?</h2>
+    <p>É a quantidade de segundos desde 1º de janeiro de 1970, 00:00 UTC, sem contar os segundos bissextos. <code>1760400000</code>, por exemplo, é 14/10/2025 às 00:00 UTC.</p>
+
+    <h2>Está em segundos ou milissegundos?</h2>
+    <p>Para datas atuais, 10 dígitos indicam segundos e 13 indicam milissegundos. Se a data cair em 1970, você provavelmente leu segundos como se fossem milissegundos.</p>
+
+    <h2>O timestamp tem fuso horário?</h2>
+    <p>Não. Ele marca o mesmo instante no mundo todo, e o fuso só entra na hora de exibir.</p>
+
+    <h2>Como obter o timestamp atual em cada linguagem?</h2>
+    <div class="overflow-auto">
+      <table>
+        <thead><tr><th>Linguagem</th><th>Timestamp atual em segundos</th></tr></thead>
+        <tbody>
+          <tr><td>JavaScript</td><td><code>Math.floor(Date.now() / 1000)</code></td></tr>
+          <tr><td>Go</td><td><code>time.Now().Unix()</code></td></tr>
+          <tr><td>PHP</td><td><code>time()</code></td></tr>
+          <tr><td>Python</td><td><code>int(time.time())</code></td></tr>
+          <tr><td>MySQL</td><td><code>SELECT UNIX_TIMESTAMP();</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>O que é o problema de 2038?</h2>
+    <p>Um inteiro de 32 bits com sinal só chega até 19/01/2038 às 03:14:07 UTC. O tipo <code>TIMESTAMP</code> do MySQL tem esse mesmo limite.</p>
+  </div>
 </section>
 <script src="/js/ferramentas/timestamp.js"></script>

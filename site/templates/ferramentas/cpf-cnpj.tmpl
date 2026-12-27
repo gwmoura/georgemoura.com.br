@@ -18,6 +18,7 @@
         <div class="tool-actions">
           <button type="submit" name="type" value="cpf">Gerar CPF</button>
           <button type="submit" name="type" value="cnpj">Gerar CNPJ</button>
+          <button type="submit" name="type" value="cnpj-alfanumerico">Gerar CNPJ alfanumérico</button>
         </div>
       </form>
       <div class="tool-result" aria-live="polite">
@@ -36,5 +37,33 @@
   </div>
   <p><small>Os documentos gerados são matematicamente válidos, mas fictícios: use apenas para testes. Tudo é feito no seu navegador.</small></p>
   <noscript><p>Esta ferramenta precisa de JavaScript.</p></noscript>
+
+  <div class="explicacao">
+    <h2>O que é o CNPJ alfanumérico?</h2>
+    <p>É o novo formato do CNPJ, que aceita letras e números. Continua com 14 posições: as 12 primeiras podem ter letras de A a Z e números, e os 2 dígitos verificadores são sempre numéricos. Exemplo: <code>12.ABC.345/01DE-35</code>.</p>
+
+    <h2>Meu CNPJ atual vai mudar?</h2>
+    <p>Não. Os CNPJs existentes continuam válidos, com os mesmos dígitos verificadores. O formato novo vale só para novas inscrições, desde julho de 2026, e CNPJs só com números continuam sendo emitidos. Veja a <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico" target="_blank" rel="noopener">página da Receita Federal sobre o CNPJ alfanumérico</a>.</p>
+
+    <h2>Como calcular o dígito verificador do CNPJ?</h2>
+    <ol>
+      <li>Troque cada caractere pelo código ASCII menos 48: <code>0</code> vale 0, <code>9</code> vale 9, <code>A</code> vale 17 e <code>Z</code> vale 42.</li>
+      <li>Multiplique os 12 valores pelos pesos 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2 e some tudo.</li>
+      <li>Divida a soma por 11. Se o resto for 0 ou 1, o dígito é 0; senão, é 11 menos o resto.</li>
+      <li>Para o segundo dígito, inclua o primeiro no final e use os pesos 6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2.</li>
+    </ol>
+    <p>Em <code>12ABC34501DE</code>, a primeira soma é 459, com resto 8 e dígito <strong>3</strong>. A segunda é 424, com resto 6 e dígito <strong>5</strong>. O cálculo é o mesmo para o CNPJ só com números.</p>
+
+    <h2>O que ajustar no sistema para aceitar o CNPJ alfanumérico?</h2>
+    <ul>
+      <li>Guarde o CNPJ como texto, nunca como número.</li>
+      <li>Troque validações como <code>^\d{14}$</code> por <code>^[0-9A-Z]{12}\d{2}$</code>.</li>
+      <li>Não remova as letras ao tirar a pontuação, e converta para maiúsculas.</li>
+      <li>Revise máscaras, teclados numéricos no celular e integrações.</li>
+    </ul>
+
+    <h2>Um CPF ou CNPJ válido existe de verdade?</h2>
+    <p>Não necessariamente. A validação só confere a conta dos dígitos. Para saber se o documento existe e está ativo, consulte a Receita Federal.</p>
+  </div>
 </section>
 <script src="/js/ferramentas/cpf-cnpj.js"></script>

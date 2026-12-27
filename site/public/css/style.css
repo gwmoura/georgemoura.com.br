@@ -240,6 +240,16 @@ dialog.lightbox .lightbox-close {
 .tool-output dt { color: var(--pico-muted-color); font-size: .875rem; }
 .tool-output dd { margin: 0 0 .5rem; font-family: var(--pico-font-family-monospace); overflow-wrap: anywhere; }
 
+/* Textos explicativos abaixo de cada ferramenta */
+.explicacao {
+  margin-top: calc(var(--pico-spacing) * 3);
+  padding-top: calc(var(--pico-spacing) * 2);
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+.explicacao h2 { font-size: 1.35rem; margin-top: calc(var(--pico-spacing) * 2); }
+.explicacao h2:first-child { margin-top: 0; }
+.explicacao pre code { display: block; padding: var(--pico-spacing); }
+
 /* Detector de caracteres invisíveis */
 .marked-text {
   white-space: pre-wrap;

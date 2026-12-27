@@ -20,5 +20,25 @@
     </article>
   </div>
   <p><small>O servidor viu a sua conexão pelo {{.Version}} <code>{{.IP}}</code>. O outro endereço é consultado pelo seu navegador no <a href="https://www.ipify.org" target="_blank" rel="noopener">ipify</a>. Se você usa VPN ou proxy, aparecem os IPs deles.</small></p>
+
+  <div class="explicacao">
+    <h2>O que é o IP público?</h2>
+    <p>É o endereço com que a sua conexão aparece na internet. Em casa, os aparelhos costumam compartilhar o mesmo IPv4 público.</p>
+
+    <h2>Por que é diferente do IP do meu computador?</h2>
+    <p>O computador normalmente mostra o IP privado, usado só dentro da rede. Os privados começam com <code>10.</code>, com <code>192.168.</code> ou ficam entre <code>172.16.</code> e <code>172.31.</code>.</p>
+
+    <h2>Qual a diferença entre IPv4 e IPv6?</h2>
+    <p>O IPv4 tem 32 bits, como <code>203.0.113.10</code>. O IPv6 tem 128 bits, como <code>2001:db8::1</code>, e foi criado porque os endereços IPv4 são insuficientes. Se aparecer "Não disponível", sua rede pode não oferecer aquele protocolo ou a consulta pode ter sido bloqueada.</p>
+
+    <h2>Meu IP pode mudar?</h2>
+    <p>Sim. Muitos provedores usam IP dinâmico. Para liberar acesso em um firewall, confirme se o seu é fixo.</p>
+
+    <h2>Meu IP revela meu endereço?</h2>
+    <p>Não diretamente. Ele costuma indicar o provedor e uma localização aproximada.</p>
+
+    <h2>Como ver meu IP pelo terminal?</h2>
+    <pre><code>curl https://api.ipify.org</code></pre>
+  </div>
 </section>
 <script src="/js/ferramentas/meu-ip.js"></script>

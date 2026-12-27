@@ -42,8 +42,8 @@ var tools = []Tool{
 	},
 	{
 		Title:       "Gerador e validador de CPF e CNPJ",
-		Description: "Gere CPF e CNPJ válidos para testes e valide documentos, inclusive o novo CNPJ alfanumérico.",
-		Keywords:    "cpf,cnpj,gerador de cpf,gerador de cnpj,validar cpf,validar cnpj,cnpj alfanumerico",
+		Description: "Gere CPF e CNPJ válidos para testes, inclusive o novo CNPJ alfanumérico, e valide documentos com ou sem pontuação.",
+		Keywords:    "cpf,cnpj,gerador de cpf,gerador de cnpj,validar cpf,validar cnpj,cnpj alfanumerico,gerador de cnpj alfanumerico",
 		Link:        "/ferramentas/cpf-cnpj",
 		FriendlyId:  "cpf-cnpj",
 	},

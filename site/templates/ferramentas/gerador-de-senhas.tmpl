@@ -24,5 +24,30 @@
     <button type="button" class="secondary outline" data-copy="#senha" hidden>Copiar</button>
   </article>
   <noscript><p>Esta ferramenta precisa de JavaScript para gerar a senha no seu navegador.</p></noscript>
+
+  <div class="explicacao">
+    <h2>O que torna uma senha forte?</h2>
+    <p>Ser longa, aleatória e usada em um só lugar. O tamanho costuma ajudar mais do que os símbolos:</p>
+    <div class="overflow-auto">
+      <table>
+        <thead><tr><th>Tamanho</th><th>Letras e números</th><th>Com símbolos</th></tr></thead>
+        <tbody>
+          <tr><td>12</td><td>cerca de 71 bits</td><td>cerca de 77 bits</td></tr>
+          <tr><td>16</td><td>cerca de 95 bits</td><td>cerca de 103 bits</td></tr>
+          <tr><td>20</td><td>cerca de 119 bits</td><td>cerca de 128 bits</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Cada bit a mais dobra o número de tentativas necessárias para adivinhar a senha.</p>
+
+    <h2>Que tamanho de senha devo usar?</h2>
+    <p>16 caracteres aleatórios são um bom padrão. Evite senhas muito curtas, mesmo com símbolos.</p>
+
+    <h2>Como guardar as senhas?</h2>
+    <p>Em um gerenciador de senhas, com uma senha diferente por serviço. Ative também a verificação em duas etapas.</p>
+
+    <h2>É seguro gerar uma senha em um site?</h2>
+    <p>Aqui a senha é criada no seu navegador com <code>crypto.getRandomValues</code>, um gerador próprio para uso em segurança, e não é enviada ao servidor.</p>
+  </div>
 </section>
 <script src="/js/ferramentas/gerador-de-senhas.js"></script>

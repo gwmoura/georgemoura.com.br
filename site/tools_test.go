@@ -104,3 +104,13 @@ func TestFerramentasScripts(t *testing.T) {
 		}
 	}
 }
+
+func TestFerramentasExplicacao(t *testing.T) {
+	for _, tool := range tools {
+		body := DoRequest("GET", tool.Link).Body.String()
+		_, explicacao, found := strings.Cut(body, `<div class="explicacao">`)
+		if !found || !strings.Contains(explicacao, "<h2>") {
+			t.Fatalf("Page %v did not render the explanation", tool.Link)
+		}
+	}
+}

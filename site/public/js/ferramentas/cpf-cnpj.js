@@ -47,16 +47,35 @@
     return Array.prototype.map.call(buf, function (b) { return b % 10; }).join('');
   }
 
+  // Raiz do CNPJ alfanumérico: 8 caracteres de 0-9 e A-Z, com ao menos uma letra
+  function randomAlphanumericRoot() {
+    var chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    var buf = new Uint8Array(1);
+    var root;
+    do {
+      root = '';
+      while (root.length < 8) {
+        crypto.getRandomValues(buf);
+        // 252 é múltiplo de 36: descarta o resto para não favorecer nenhum caractere
+        if (buf[0] < 252) root += chars[buf[0] % 36];
+      }
+    } while (!/[A-Z]/.test(root));
+    return root;
+  }
+
   var output = document.getElementById('documento-gerado');
   var copy = document.querySelector('[data-copy="#documento-gerado"]');
 
   generator.addEventListener('submit', function (event) {
     event.preventDefault();
-    var cnpj = event.submitter && event.submitter.value === 'cnpj';
+    var type = event.submitter ? event.submitter.value : 'cpf';
+    var cnpj = type !== 'cpf';
     var doc;
     do {
-      // CNPJ: 8 dígitos de raiz + 0001 (matriz)
-      var base = cnpj ? randomDigits(8) + '0001' : randomDigits(9);
+      // CNPJ: 8 posições de raiz + 0001 (matriz)
+      var base = randomDigits(9);
+      if (type === 'cnpj') base = randomDigits(8) + '0001';
+      if (type === 'cnpj-alfanumerico') base = randomAlphanumericRoot() + '0001';
       doc = base + (cnpj ? cnpjDigits(base) : cpfDigits(base));
     } while (repeated(doc));
     var masked = generator.mask.checked;

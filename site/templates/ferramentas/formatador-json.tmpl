@@ -23,5 +23,25 @@
     </div>
   </form>
   <noscript><p>Esta ferramenta precisa de JavaScript.</p></noscript>
+
+  <div class="explicacao">
+    <h2>Quais são os erros mais comuns em JSON?</h2>
+    <ul>
+      <li>Vírgula depois do último item: <code>[1, 2,]</code></li>
+      <li>Aspas simples no lugar de aspas duplas</li>
+      <li>Chaves sem aspas: <code>{nome: "Ana"}</code></li>
+      <li>Comentários, que o JSON não permite</li>
+      <li><code>undefined</code>, <code>NaN</code> ou <code>True</code>, que não existem em JSON</li>
+    </ul>
+
+    <h2>Qual a diferença entre formatar e minificar?</h2>
+    <p>Formatar adiciona quebras de linha e recuo para facilitar a leitura. Minificar remove os espaços para reduzir o tamanho. Os dados são os mesmos.</p>
+
+    <h2>Que cuidados devo tomar?</h2>
+    <p>A ferramenta usa o <code>JSON.parse</code> do navegador. Por isso, inteiros acima de 9.007.199.254.740.991 podem ser arredondados e, se houver chaves repetidas, só o último valor permanece. Para IDs muito grandes, use texto.</p>
+
+    <h2>Meu JSON é enviado para algum servidor?</h2>
+    <p>Não. O processamento acontece no seu navegador.</p>
+  </div>
 </section>
 <script src="/js/ferramentas/formatador-json.js"></script>
