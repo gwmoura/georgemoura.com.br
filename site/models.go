@@ -11,6 +11,12 @@ type PostPage struct {
 	Content template.HTML
 }
 
+// ListPage é uma página que lista posts (início e blog).
+type ListPage struct {
+	Page
+	Posts []Post
+}
+
 // Post - basic struct for content of site
 type Post struct {
 	Title       string

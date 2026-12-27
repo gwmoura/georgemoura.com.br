@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://georgemoura.com.br/sitemap.xml

@@ -178,8 +178,8 @@ func TestGetBookByNameNotFound(t *testing.T) {
 
 func TestGetFeed(t *testing.T) {
 	feed := getFeed()
-	if !strings.Contains(feed, "Programador Web e Mobile ") {
-		t.Fatalf("Response body not contais %v", "Programador Web e Mobile ")
+	if !strings.Contains(feed, blogPage.Description) {
+		t.Fatalf("Response body not contais %v", blogPage.Description)
 	}
 }
 

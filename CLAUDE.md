@@ -33,6 +33,7 @@ Este é um site pessoal e blog desenvolvido por George Moura. O projeto é uma a
 ```
 /site/                    # Código principal da aplicação
   ├── site.go            # Ponto de entrada, rotas e handlers
+  ├── seo.go             # Dados das páginas, meta tags, JSON-LD, sitemap e redirect do www
   ├── highlight.go       # Destaque de código com Chroma (cache em produção)
   ├── cmd/chromacss/     # Gerador do public/css/chroma.css (go generate)
   ├── database.go        # Array de posts (dados estáticos)
@@ -124,6 +125,7 @@ GET /:postname           # Post individual
 GET /curriculo/:locale   # Currículo (pt-br ou en)
 GET /cv/:locale          # Alias para currículo
 GET /feed                # RSS Feed
+GET /sitemap.xml         # Sitemap gerado de posts, livros e ferramentas
 GET /contatos            # Página de contatos
 GET /ferramentas         # Lista de ferramentas (array `tools` em tools.go)
 GET /ferramentas/meu-ip  # Mostra o IP público do visitante (Cache-Control: no-store)
@@ -183,7 +185,7 @@ make deploy              # Deploy completo (imagens + código)
 
 ## Testes
 
-- Arquivos de testes: `/site/site_test.go`, `/site/highlight_test.go` e `/site/tools_test.go`
+- Arquivos de testes: `/site/site_test.go`, `/site/highlight_test.go`, `/site/tools_test.go` e `/site/seo_test.go`
 - Executar com: `make tests` ou `./scripts/run_tests.sh`
 - Testes devem cobrir handlers principais e funções auxiliares
 
@@ -200,7 +202,11 @@ Cada página/post deve definir:
 - `Title`: Título da página
 - `Description`: Meta description
 - `Keywords`: Palavras-chave (separadas por vírgula)
+- `Link`: caminho canônico (precisa ser uma rota que responde 200)
 - Estrutura de dados para RSS feed
+- Um único `<h1>` no template
+
+O layout chama `seo .` (`seo.go`), que monta título, canonical, Open Graph e JSON-LD conforme o tipo enviado ao template (`Page`, `PostPage`, `Tool`...). Um tipo novo precisa de um `case` em `seo()`. `seo_test.go` confere todas as páginas do sitemap.
 
 ## Considerações Especiais
 

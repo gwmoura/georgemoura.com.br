@@ -84,6 +84,19 @@ var tools = []Tool{
 	},
 }
 
+var ferramentasPage = Page{
+	Title:       "Ferramentas",
+	Description: "Ferramentas online e gratuitas para desenvolvedores: formatador de JSON, gerador de CPF e CNPJ, UUID, senhas, decodificador de JWT, timestamp e mais.",
+	Keywords:    "ferramentas,utilitarios,ferramentas para desenvolvedores",
+	Link:        "/ferramentas",
+}
+
+// ToolsPage - lista de ferramentas
+type ToolsPage struct {
+	Page
+	Tools []Tool
+}
+
 // IPPage - dados da página Meu IP
 type IPPage struct {
 	Tool
@@ -91,15 +104,8 @@ type IPPage struct {
 	Version string
 }
 
-func ferramentas(params martini.Params, r render.Render) {
-	s := struct {
-		Title       string
-		Description string
-		Keywords    string
-		Link        string
-		Tools       []Tool
-	}{"Ferramentas", "Ferramentas que uso no dia a dia", "ferramentas,utilitarios", "/ferramentas", tools}
-	r.HTML(200, "ferramentas/index", s)
+func ferramentas(r render.Render) {
+	r.HTML(200, "ferramentas/index", ToolsPage{Page: ferramentasPage, Tools: tools})
 }
 
 // ferramenta - páginas de ferramentas que não precisam de dados do servidor:

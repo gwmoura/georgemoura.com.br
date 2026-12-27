@@ -1,15 +1,30 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+{{- $seo := seo . -}}
+<html lang="{{$seo.Lang}}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="description" content="{{.Description}}">
-    <meta name="keywords" content="HTML,CSS,XML,JavaScript,PHP,Ruby,Python,Go,Java,{{.Keywords}}">
+    <title>{{$seo.Title}}</title>
+    <meta name="description" content="{{$seo.Description}}">
+    {{with $seo.Keywords}}<meta name="keywords" content="{{.}}">{{end}}
     <meta name="author" content="George Moura">
-    <title>George Moura | {{.Title}}</title>
-    <link rel="icon" href="//www.gravatar.com/avatar/563562a5c924aac52c903ddf4fd80fa8">
-    <link rel="canonical" href="https://{{host}}{{.Link}}">
+    <meta name="robots" content="max-snippet:-1, max-image-preview:large">
+    <link rel="icon" href="https://www.gravatar.com/avatar/563562a5c924aac52c903ddf4fd80fa8">
+    <link rel="canonical" href="{{$seo.Canonical}}">
+    {{range $seo.Alternates}}<link rel="alternate" hreflang="{{.Lang}}" href="{{.URL}}">
+    {{end}}<link rel="alternate" type="application/rss+xml" title="Blog de George Moura" href="https://{{host}}/feed">
+    <link rel="alternate" type="application/rss+xml" title="Podcast Deploy de Segunda" href="https://{{host}}/podcast/feed.xml">
+    <meta property="og:site_name" content="George Moura">
+    <meta property="og:type" content="{{$seo.Type}}">
+    <meta property="og:title" content="{{$seo.Title}}">
+    <meta property="og:description" content="{{$seo.Description}}">
+    <meta property="og:url" content="{{$seo.Canonical}}">
+    <meta property="og:image" content="{{$seo.Image}}">
+    {{with $seo.PublishedAt}}<meta property="article:published_time" content="{{.}}">{{end}}
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@georgemoura">
+    <script type="application/ld+json">{{$seo.JSONLD}}</script>
     <script>
       // Aplica o tema antes da renderização para evitar o "flash" de tema errado
       (function () {
@@ -65,7 +80,7 @@
           <li><a href="/ferramentas" title="Ferramentas">Ferramentas</a></li>
           <li><a href="/curriculo" target="_blank" title="Currículo">Currículo</a></li>
           <li><a href="/euli" target="_blank" title="EuLi">Eu Li</a></li>
-          <li><a href="//feeds.feedburner.com/georgemoura" title="Assinar Posts">RSS</a></li>
+          <li><a href="/feed" title="Assinar Posts">RSS</a></li>
           <li>
             <button type="button" class="theme-toggle" title="Alternar tema escuro/claro" aria-label="Alternar tema escuro/claro">
               <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -85,7 +100,7 @@
             <li><a href="/ferramentas" title="Ferramentas">Ferramentas</a></li>
             <li><a href="/curriculo" target="_blank" title="Currículo">Currículo</a></li>
             <li><a href="/euli" target="_blank" title="EuLi">Eu Li</a></li>
-            <li><a href="//feeds.feedburner.com/georgemoura" title="Assinar Posts">RSS</a></li>
+            <li><a href="/feed" title="Assinar Posts">RSS</a></li>
             <li><a href="#" class="theme-toggle" role="button" title="Alternar tema escuro/claro">Alternar tema</a></li>
           </ul>
         </details>

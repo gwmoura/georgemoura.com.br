@@ -36,6 +36,9 @@ var Env = template.FuncMap{"env": func() string { return env() }}
 // Year - current year, used in the footer
 var Year = template.FuncMap{"year": func() int { return time.Now().Year() }}
 
+// SEOFuncs - meta tags e dados estruturados do layout
+var SEOFuncs = template.FuncMap{"seo": seo}
+
 func env() string {
 	return os.Getenv("ENV")
 }
@@ -45,8 +48,8 @@ var MyInstance *martini.ClassicMartini
 
 var feed = &feeds.Feed{
 	Title:       "George Moura Blog",
-	Link:        &feeds.Link{Href: "//" + domain},
-	Description: "Programador Web e Mobile ",
+	Link:        &feeds.Link{Href: absURL("/")},
+	Description: blogPage.Description,
 	Author:      &feeds.Author{Name: authorName, Email: authorEmail},
 	Created:     time.Now(),
 }
@@ -57,11 +60,12 @@ func main() {
 
 func setUp() {
 	MyInstance = martini.Classic()
+	MyInstance.Use(redirectWWW)
 	MyInstance.Use(gzip.All())
 	MyInstance.Use(render.Renderer(render.Options{
 		Layout:     "layout",
 		Extensions: []string{".tmpl", ".html"},
-		Funcs:      []template.FuncMap{AssetsHost, Host, hasString, Env, Year},
+		Funcs:      []template.FuncMap{AssetsHost, Host, hasString, Env, Year, SEOFuncs},
 	}))
 	MyInstance.Use(func(res http.ResponseWriter, req *http.Request) {
 		res.Header().Set("Cache-Control", "public, max-age=3600")
@@ -75,7 +79,7 @@ func setUp() {
 		feed.Add(
 			&feeds.Item{
 				Title:       post.Title,
-				Link:        &feeds.Link{Href: "http://" + domain + "" + post.Link},
+				Link:        &feeds.Link{Href: absURL(post.Link)},
 				Description: post.Description,
 				Author:      &feeds.Author{Name: authorName, Email: authorEmail},
 				Created:     post.CreatedAt,
@@ -94,6 +98,7 @@ func setRoutes() {
 	MyInstance.Get("/cv/:locale", showCVPage)
 	MyInstance.Get("/cv", showCVPage)
 	MyInstance.Get("/feed", pageFeed)
+	MyInstance.Get("/sitemap.xml", sitemap)
 	MyInstance.Get("/podcast", podcast)
 	MyInstance.Get("/podcast/", podcast)
 	MyInstance.Get("/podcast/feed.xml", podcastFeed)
@@ -136,37 +141,16 @@ func ageAt(birthday time.Time, now time.Time) int {
 	return years
 }
 
-func index(params martini.Params, r render.Render) {
-	s := struct {
-		Title       string
-		Description string
-		Keywords    string
-		Link        string
-		Posts       []Post
-	}{posts[0].Title, posts[0].Description, posts[0].Keywords, "/", getPosts()}
-	r.HTML(200, "home", s)
+func index(r render.Render) {
+	r.HTML(200, "home", ListPage{Page: homePage, Posts: getPosts()})
 }
 
-func blog(params martini.Params, r render.Render) {
-	s := struct {
-		Title       string
-		Description string
-		Keywords    string
-		Link        string
-		Posts       []Post
-	}{posts[0].Title, posts[0].Description, posts[0].Keywords, "/blog", getPosts()}
-
-	r.HTML(200, "blog", s)
+func blog(r render.Render) {
+	r.HTML(200, "blog", ListPage{Page: blogPage, Posts: getPosts()})
 }
 
-func contatos(params martini.Params, r render.Render) {
-	s := struct {
-		Title       string
-		Description string
-		Keywords    string
-		Link        string
-	}{posts[0].Title, posts[0].Description, posts[0].Keywords, "/contatos"}
-	r.HTML(200, "contact", s)
+func contatos(r render.Render) {
+	r.HTML(200, "contact", contatosPage)
 }
 
 func letsencrypt(params martini.Params, r render.Render) (int, string) {
@@ -177,19 +161,13 @@ func letsencrypt(params martini.Params, r render.Render) (int, string) {
 	return 200, string(data)
 }
 
-func pageFeed(params martini.Params, r render.Render) {
-	rss := getFeed()
-	r.Text(200, rss)
+func pageFeed(res http.ResponseWriter) {
+	res.Header().Set("Content-Type", "application/rss+xml; charset=utf-8")
+	_, _ = res.Write([]byte(getFeed()))
 }
 
-func natal(params martini.Params, r render.Render) {
-	s := struct {
-		Title       string
-		Description string
-		Keywords    string
-		Link        string
-	}{"Página para o natal da família", "Página para o natal da família", "natal, família", "/natal"}
-	r.HTML(200, "natal", s)
+func natal(r render.Render) {
+	r.HTML(200, "natal", natalPage)
 }
 
 func getFeed() string {
@@ -201,13 +179,7 @@ func getFeed() string {
 }
 
 func getPosts() []Post {
-	var p []Post
-	for _, post := range posts {
-		if post.PostType != "page" {
-			p = append(p, post)
-		}
-	}
-	return p
+	return posts
 }
 
 func getPostByName(name string) Post {
@@ -237,34 +209,20 @@ func getPost(params martini.Params, r render.Render) {
 
 func showCVPage(params martini.Params, r render.Render) {
 	locale := params["locale"]
-	templateName := "cv/br"
-	link := "/curriculo"
-	fmt.Println("Locale", locale)
-	if locale != "" {
-		templateName = "cv/" + locale
-		link += "/" + locale
+	if locale == "" || locale == "pt-br" {
+		locale = "br"
+	}
+	page, ok := cvPages[locale]
+	if !ok {
+		r.Text(404, "Not found")
+		return
 	}
 	yearsOld := age(time.Date(1990, 5, 14, 0, 0, 0, 0, time.UTC))
-
-	s := struct {
-		YearsOld    int
-		Title       string
-		Description string
-		Keywords    string
-		Link        string
-	}{yearsOld, posts[1].Title, posts[1].Description, posts[1].Keywords, link}
-	r.HTML(200, templateName, s)
+	r.HTML(200, "cv/"+locale, CVPage{Page: page, Locale: locale, YearsOld: yearsOld})
 }
 
-func euli(params martini.Params, r render.Render) {
-	s := struct {
-		Title       string
-		Description string
-		Keywords    string
-		Link        string
-	}{posts[0].Title, posts[0].Description, posts[0].Keywords, "/euli"}
-
-	r.HTML(200, "euli", s)
+func euli(r render.Render) {
+	r.HTML(200, "euli", euliPage)
 }
 
 func getBook(params martini.Params, r render.Render) {
