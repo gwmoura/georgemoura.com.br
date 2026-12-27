@@ -4,11 +4,11 @@
     <title>Deploy de Segunda com George Moura</title>
     <link>https://georgemoura.com.br/podcast/</link>
     <atom:link href="https://georgemoura.com.br/podcast/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Se atualize tomando um cafezinho. Toda segunda de manhã, George Moura e Alice conversam sobre as newsletters técnicas da semana — Ruby, Python, Go, PHP, carreira e engenharia de software — primeiro o panorama geral, depois os detalhes e o porquê de cada assunto importar.</description>
+    <description>Se atualize tomando um cafezinho. Toda segunda de manhã, uma conversa entre George e Alice com o resumo geral e os detalhes das newsletters técnicas da semana: o que mudou, por que importa e o que vale a sua atenção antes de começar a programar.</description>
     <language>pt-BR</language>
     <copyright>George Moura</copyright>
     <itunes:author>George Moura</itunes:author>
-    <itunes:summary>Se atualize tomando um cafezinho. Toda segunda de manhã, George Moura e Alice conversam sobre as newsletters técnicas da semana — Ruby, Python, Go, PHP, carreira e engenharia de software.</itunes:summary>
+    <itunes:summary>Se atualize tomando um cafezinho. Toda segunda de manhã, uma conversa entre George e Alice com o resumo geral e os detalhes das newsletters técnicas da semana: o que mudou, por que importa e o que vale a sua atenção antes de começar a programar.</itunes:summary>
     <itunes:owner>
       <itunes:name>George Moura</itunes:name>
     </itunes:owner>

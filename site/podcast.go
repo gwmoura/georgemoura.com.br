@@ -123,8 +123,7 @@ func fallbackPodcastPage(feedURL string) PodcastPage {
 	return PodcastPage{
 		Title:        "Podcast — " + title,
 		PodcastTitle: title,
-		Description:  "Se atualize tomando um cafezinho. Toda segunda de manhã, George Moura e Alice conversam sobre as newsletters técnicas da semana — Ruby, Python, Go, PHP, carreira e engenharia de software.",
-		Keywords:     "podcast,deploy de segunda,tecnologia,programacao,ruby,python,go,php,engenharia de software,carreira",
+		Description:  "Se atualize tomando um cafezinho. Toda segunda de manhã, uma conversa entre George e Alice com o resumo geral e os detalhes das newsletters técnicas da semana: o que mudou, por que importa e o que vale a sua atenção antes de começar a programar.",
 		Link:         "/podcast",
 		FeedURL:      feedURL,
 		CoverURL:     podcastCoverFallback,
