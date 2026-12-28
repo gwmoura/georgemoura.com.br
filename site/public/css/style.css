@@ -75,11 +75,12 @@ button.theme-toggle {
   background: transparent;
   color: var(--pico-primary);
 }
-.nav-mobile { display: none; }
+/* .dropdown.nav-mobile: precisa vencer o "nav details.dropdown" do Pico */
+.dropdown.nav-mobile { display: none; }
 .nav-mobile summary::after { display: none; }
 @media (max-width: 768px) {
   .nav-desktop { display: none; }
-  .nav-mobile { display: block; margin: 0; }
+  .dropdown.nav-mobile { display: block; margin: 0; }
 }
 
 /* Rodapé */
