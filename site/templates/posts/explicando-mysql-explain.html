@@ -56,59 +56,59 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_id"><code class="literal">id</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_id"><code class="literal">id</code></a></th>
               <td><code class="literal">select_id</code></td>
               <td>The <code class="literal">SELECT</code> identifier</td>
             </tr><tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_select_type"><code class="literal">select_type</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_select_type"><code class="literal">select_type</code></a></th>
               <td>None</td>
               <td>The <code class="literal">SELECT</code> type</td>
             </tr><tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_table"><code class="literal">table</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_table"><code class="literal">table</code></a></th>
               <td><code class="literal">table_name</code></td>
               <td>The table for the output row</td>
             </tr><tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_partitions"><code class="literal">partitions</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_partitions"><code class="literal">partitions</code></a></th>
               <td><code class="literal">partitions</code></td>
               <td>The matching partitions</td>
             </tr><tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_type"><code class="literal">type</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_type"><code class="literal">type</code></a></th>
               <td><code class="literal">access_type</code></td>
               <td>The join type</td>
             </tr><tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_possible_keys"><code class="literal">possible_keys</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_possible_keys"><code class="literal">possible_keys</code></a></th>
               <td><code class="literal">possible_keys</code></td>
               <td>The possible indexes to choose</td>
             </tr><tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_key"><code class="literal">key</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_key"><code class="literal">key</code></a></th>
               <td><code class="literal">key</code></td>
               <td>The index actually chosen</td>
             </tr><tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_key_len"><code class="literal">key_len</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_key_len"><code class="literal">key_len</code></a></th>
               <td><code class="literal">key_length</code></td>
               <td>The length of the chosen key</td>
             </tr><tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_ref"><code class="literal">ref</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_ref"><code class="literal">ref</code></a></th>
               <td><code class="literal">ref</code></td>
               <td>The columns compared to the index</td>
             </tr><tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_rows"><code class="literal">rows</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_rows"><code class="literal">rows</code></a></th>
               <td><code class="literal">rows</code></td>
               <td>Estimate of rows to be examined</td>
             </tr><tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_filtered"><code class="literal">filtered</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_filtered"><code class="literal">filtered</code></a></th>
               <td><code class="literal">filtered</code></td>
               <td>Percentage of rows filtered by table condition</td>
             </tr>
             <tr>
-              <th scope="row"><a class="link" href="explain-output.html#explain_extra"><code class="literal">Extra</code></a></th>
+              <th scope="row"><a class="link" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_extra"><code class="literal">Extra</code></a></th>
               <td>None</td>
               <td>Additional information</td>
             </tr>
           </tbody>
         </table>
 
-        Para mais detalhes acesse <a title="link para documentação do mysql" href="https://dev.mysql.com/doc/refman/5.6/en/explain-output.html#explain-output-columns">https://dev.mysql.com/doc/refman/5.6/en/explain-output.html#explain-output-columns</a>
+        Para mais detalhes acesse <a title="link para documentação do mysql" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain-output-columns">https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain-output-columns</a>
       </p>
     </div>
     <div>
@@ -146,13 +146,13 @@
         Com o resultado em mãos é hora de analisar os dados:
       </p>
       <p>
-        A coluna <code>select_type</code> indica qual o tipo de select foi feito. Ela é importante para saber se foi um select simples, um union, uma subquery. Veja a lista completa <a target="_blank" href="https://dev.mysql.com/doc/refman/5.6/en/explain-output.html#explain_select_type">aqui</a>.
+        A coluna <code>select_type</code> indica qual o tipo de select foi feito. Ela é importante para saber se foi um select simples, um union, uma subquery. Veja a lista completa <a target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain_select_type">aqui</a>.
       </p>
       <p>
         A coluna <code>table</code> indica a tabela examinada. Essa coluna traz o alias utilizado para a tabela ou o nome da tabela caso nenhum alias seja utilizado.
       </p>
       <p>
-        A coluna <code>type</code> descreve como as tabelas são unidas. Essa coluna te ajuda a saber se na consulta está ocorrendo algum <i>full table scan</i> (escaneamento completo em alguma tabela) ou se os dados estão sendo selecionados por valor constante, index, por um range de valores. Entre os melhores valores para essa coluna temos <code>system, const e eq_ref</code> e entre os piores temos <code>ALL e index</code>, sendo <code>ALL</code> o pior de todos. Veja a lista completa <a target="_blank" href="https://dev.mysql.com/doc/refman/5.6/en/explain-output.html#explain-join-types">aqui</a>.
+        A coluna <code>type</code> descreve como as tabelas são unidas. Essa coluna te ajuda a saber se na consulta está ocorrendo algum <i>full table scan</i> (escaneamento completo em alguma tabela) ou se os dados estão sendo selecionados por valor constante, index, por um range de valores. Entre os melhores valores para essa coluna temos <code>system, const e eq_ref</code> e entre os piores temos <code>ALL e index</code>, sendo <code>ALL</code> o pior de todos. Veja a lista completa <a target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html#explain-join-types">aqui</a>.
       </p>
       <p>
         Outro campo que deve ser observado é o <code>possible_keys</code> e o <code>key</code>, eles indicam respectivamente quais os índices que o MySQL pode usar para achar os registros e qual índice o MySQL usou para achar os registros.
@@ -168,18 +168,18 @@
     <div>
       <h4>Algumas dicas</h4>
       <ol>
-        <li>A coluna <code>rows x filtered</code> indica a quantidade de linhas examinadas. Ex: no caso acima a primeira linha traz 200 na coluna <code>rows</code> e 11.11 (11.11%) na coluna <code>filtered</code>, então, a quantidade de linhas examinadas foi <code>200 x 11.11% = 22,22</code>.
+        <li>O cálculo <code>rows x filtered</code> indica quantas linhas passam pelo filtro e seguem para a próxima tabela. Ex: no caso acima a primeira linha traz 200 na coluna <code>rows</code> e 11.11 (11.11%) na coluna <code>filtered</code>, então, o MySQL examina 200 linhas e estima que <code>200 x 11.11% = 22,22</code> seguem para a próxima tabela.
         </li>
-        <li>O número total de linhas examinadas é o produto da coluna <code>rows</code> de cada linha. No caso acima a conta seria <code>200 x 27 x 1 = 5400</code>.</li>
+        <li>Para estimar quantas linhas são examinadas em cada tabela seguinte, multiplique as linhas que passaram pelo filtro da anterior pelo <code>rows</code> da próxima. No caso acima, são cerca de 600 linhas (<code>22,22 x 27</code>) em <code>film_actor</code> e, para cada uma, 1 linha em <code>film</code>.</li>
         <li>
-          Fique atento à coluna <code>key_len</code>, ela indica o tamanho do índice. O MySQL pode usar índices em colunas com mais eficiência se forem declarados como do mesmo tipo e tamanho.
+          Fique atento à coluna <code>key_len</code>, ela indica quantos bytes do índice foram usados. Em índices compostos, ajuda a saber quais colunas do índice foram aproveitadas. O MySQL pode usar índices em colunas com mais eficiência se forem declarados como do mesmo tipo e tamanho.
           <ol><li><code>VARCHAR</code> e <code>CHAR</code> são considerados os mesmos se declarados com o mesmo tamanho. ex: <code>VARCHAR(10) e CHAR(10)</code></li></ol>
         </li>
         <li>Verifique se o índice usado na consulta é o ideal. O MySQL trabalha para usar sempre o melhor índice, mas é sempre bom verificar.</li>
         <li>Nem sempre adicionar um novo índice vai ajudar, então faça sempre testes.</li>
-        <li>Nos testes de query use <code>SHOW STATUS LIKE 'Last_Query_Cost';</code> (dica do meu brother <a href="https://twitter.com/felipeborgez" target="_blank">Felipe Borges</a>). Execute esse comando após ter executado alguma query, o query cost não tem uma unidade de medida, o que você precisa saber é que quanto maior, pior; a partir do MySQL 5.7, esse valor é exibido na coluna <code>cost</code> ao executar o <code>EXPLAIN</code></li>
+        <li>Nos testes de query use <code>SHOW STATUS LIKE 'Last_Query_Cost';</code> (dica do meu brother <a href="https://twitter.com/felipeborgez" target="_blank">Felipe Borges</a>). Execute esse comando após ter executado alguma query, o query cost não tem uma unidade de medida, o que você precisa saber é que quanto maior, pior; a partir do MySQL 5.7, esse valor também aparece no campo <code>query_cost</code> ao executar o <code>EXPLAIN FORMAT=json</code></li>
         <li>
-          Verifique se a consulta pode ser feita usando algum outro campo que possui índice. No caso acima se mudarmos a pesquisa para usar o campo <code>last_name</code> o número de linhas examinadas diminui drasticamente <code>7×27×1 = 189</code>.
+          Verifique se a consulta pode ser feita usando algum outro campo que possui índice. No caso acima se mudarmos a pesquisa para usar o campo <code>last_name</code> o número de linhas examinadas em <code>film_actor</code> cai de cerca de 600 para <code>7 x 27 = 189</code>, e em <code>actor</code> cai de 200 para 7.
           <pre>
           <code class="sql">
             explain

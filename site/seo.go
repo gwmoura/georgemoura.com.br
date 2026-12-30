@@ -167,18 +167,21 @@ func (s *SEO) article(p Post, section string, sectionLink string) []ld {
 	s.fill(Page{p.Title, p.Description, p.Keywords, p.Link})
 	s.Type = "article"
 	s.PublishedAt = p.CreatedAt.Format(time.RFC3339)
+	posting := ld{
+		"@type":            "BlogPosting",
+		"headline":         p.Title,
+		"description":      p.Description,
+		"url":              s.Canonical,
+		"mainEntityOfPage": s.Canonical,
+		"datePublished":    s.PublishedAt,
+		"inLanguage":       "pt-BR",
+		"publisher":        authorRef(),
+	}
+	if !p.GeneratedByAI {
+		posting["author"] = authorRef()
+	}
 	return []ld{
-		{
-			"@type":            "BlogPosting",
-			"headline":         p.Title,
-			"description":      p.Description,
-			"url":              s.Canonical,
-			"mainEntityOfPage": s.Canonical,
-			"datePublished":    s.PublishedAt,
-			"inLanguage":       "pt-BR",
-			"author":           authorRef(),
-			"publisher":        authorRef(),
-		},
+		posting,
 		breadcrumbLD(section, sectionLink, p.Title, p.Link),
 	}
 }

@@ -6,6 +6,15 @@ import (
 
 var posts = []Post{
 	{
+		Description:   "Veja na prática como otimizar uma query lenta no MySQL com EXPLAIN e EXPLAIN ANALYZE: um índice reduz a consulta de 144 ms para 0,03 ms.",
+		Keywords:      "mysql,explain analyze,otimizar query,query lenta,indice mysql",
+		Title:         "MySQL Explain na prática: como otimizar uma query lenta",
+		Link:          "/mysql-explain-na-pratica/",
+		CreatedAt:     time.Date(2026, time.December, 29, 12, 0, 0, 0, time.UTC).Local(),
+		FriendlyId:    "mysql-explain-na-pratica",
+		GeneratedByAI: true,
+	},
+	{
 		Description: "Entenda o plano de execução das suas queries com o MySQL Explain: índices usados, relacionamentos, linhas examinadas e leitura completa da tabela.",
 		Keywords:    "mysql,database,banco de dados,mysql explain",
 		Title:       "Explicando o MySQL Explain",

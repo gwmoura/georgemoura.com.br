@@ -81,6 +81,7 @@ Este é um site pessoal e blog desenvolvido por George Moura. O projeto é uma a
 
 3. Posts são ordenados por data de criação (mais recente primeiro)
 4. O FriendlyId deve corresponder ao nome do arquivo HTML sem extensão
+5. Post escrito por IA leva `GeneratedByAI: true`: muda a assinatura e tira o autor do JSON-LD e do feed
 
 ### Convenções de Nomenclatura
 

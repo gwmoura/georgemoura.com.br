@@ -90,3 +90,17 @@ func TestRedirectWWW(t *testing.T) {
 		t.Fatalf("Redirect inesperado: %d %q", response.Code, response.Header().Get("Location"))
 	}
 }
+
+// Post gerado por IA mostra o aviso e não declara George como autor.
+func TestGeneratedByAI(t *testing.T) {
+	for _, post := range posts {
+		body := DoRequest("GET", post.Link).Body.String()
+		if notice := strings.Contains(body, "gerados por IA"); notice != post.GeneratedByAI {
+			t.Errorf("%s: aviso de IA %v, esperado %v", post.Link, notice, post.GeneratedByAI)
+		}
+		posting := seo(PostPage{Post: post}).JSONLD.(ld)["@graph"].([]ld)[0]
+		if _, author := posting["author"]; author == post.GeneratedByAI {
+			t.Errorf("%s: autor no JSON-LD %v com GeneratedByAI %v", post.Link, author, post.GeneratedByAI)
+		}
+	}
+}

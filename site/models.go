@@ -28,4 +28,6 @@ type Post struct {
 	CreatedAt   time.Time
 	PostType    string
 	FriendlyId  string
+	// GeneratedByAI troca a assinatura do post e tira o autor dos dados estruturados
+	GeneratedByAI bool
 }

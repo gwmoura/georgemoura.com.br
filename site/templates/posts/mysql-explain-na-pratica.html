@@ -1,0 +1,174 @@
+<article>
+  <header>
+    <h1 class="entry-title">{{ .Title }}</h1>
+    <div class="entry-meta">
+      <span class="date">
+        <a href="{{ .Link }}" title="Link permanente para {{ .Title }}" rel="bookmark">
+          <time class="entry-date" datetime="{{ .CreatedAt.Format "2006-01-02" }}">{{ .CreatedAt.Format "02/01/2006" }}</time>
+        </a>
+      </span>
+    </div><!-- .entry-meta -->
+  </header>
+
+  <div class="entry-content">
+    <p>
+      Para otimizar uma query lenta no MySQL, rode o <code>EXPLAIN</code>, descubra por que ela lê linhas demais, crie ou ajuste o índice e meça de novo com o <code>EXPLAIN ANALYZE</code>.
+      Neste exemplo, uma consulta em 1 milhão de linhas cai de <strong>144 ms para 0,03 ms</strong> com um único índice.
+    </p>
+    <p>
+      Se você ainda não conhece o comando, comece por <a href="/explicando-mysql-explain/">Explicando o MySQL Explain</a>, que mostra o que é e o que significa cada coluna.
+    </p>
+
+    <h2>A query lenta</h2>
+    <p>A tabela <code>pedidos</code> tem 1 milhão de linhas e só a chave primária:</p>
+    <pre><code class="language-sql">CREATE TABLE pedidos (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  cliente_id INT UNSIGNED NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  total DECIMAL(10,2) NOT NULL,
+  criado_em DATETIME NOT NULL
+);</code></pre>
+    <p>A consulta busca os 10 pedidos mais recentes de um cliente:</p>
+    <pre><code class="language-sql">SELECT id, total, criado_em
+FROM pedidos
+WHERE cliente_id = 1234
+ORDER BY criado_em DESC
+LIMIT 10;</code></pre>
+
+    <h2>Passo 1: veja o plano com o EXPLAIN</h2>
+    <p>Coloque <code>EXPLAIN</code> antes da query. Estas são as colunas que interessam aqui:</p>
+    <div class="overflow-auto">
+      <table class="striped">
+        <thead><tr><th>type</th><th>possible_keys</th><th>key</th><th>rows</th><th>filtered</th><th>Extra</th></tr></thead>
+        <tbody>
+          <tr><td>ALL</td><td>NULL</td><td>NULL</td><td>996398</td><td>10.00</td><td>Using where; Using filesort</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Há três sinais de problema:</p>
+    <ul>
+      <li><code>type: ALL</code>: o MySQL vai ler a tabela inteira.</li>
+      <li><code>key: NULL</code>: nenhum índice será usado.</li>
+      <li><code>Using filesort</code>: a ordenação será feita à parte, sem aproveitar um índice.</li>
+    </ul>
+
+    <h2>Passo 2: meça com o EXPLAIN ANALYZE</h2>
+    <p>O <code>EXPLAIN</code> comum só mostra estimativas. O <code>EXPLAIN ANALYZE</code>, disponível desde o MySQL 8.0.18, <strong>executa a query</strong> e mostra os tempos reais. Tome cuidado com consultas pesadas em produção.</p>
+    <pre><code class="language-text">-&gt; Limit: 10 row(s)  (actual time=144..144 rows=10 loops=1)
+    -&gt; Sort: pedidos.criado_em DESC  (actual time=144..144 rows=10 loops=1)
+        -&gt; Filter: (pedidos.cliente_id = 1234)  (actual time=21.8..144 rows=28 loops=1)
+            -&gt; Table scan on pedidos  (actual time=0.494..113 rows=1e+6 loops=1)</code></pre>
+    <p>Leia de dentro para fora: o banco leu 1 milhão de linhas para encontrar 28 e devolver 10. A saída foi encurtada, sem os custos estimados.</p>
+
+    <h2>Passo 3: crie o índice certo</h2>
+    <pre><code class="language-sql">CREATE INDEX idx_cliente_criado ON pedidos (cliente_id, criado_em);</code></pre>
+    <p>A ordem das colunas importa. Primeiro vem a coluna do filtro por igualdade, <code>cliente_id</code>; depois a da ordenação, <code>criado_em</code>. Assim, os pedidos de cada cliente já ficam em ordem de data dentro do índice.</p>
+
+    <h2>Passo 4: compare o resultado</h2>
+    <div class="overflow-auto">
+      <table class="striped">
+        <thead><tr><th>type</th><th>possible_keys</th><th>key</th><th>rows</th><th>filtered</th><th>Extra</th></tr></thead>
+        <tbody>
+          <tr><td>ref</td><td>idx_cliente_criado</td><td>idx_cliente_criado</td><td>28</td><td>100.00</td><td>Backward index scan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre><code class="language-text">-&gt; Limit: 10 row(s)  (actual time=0.0304..0.0312 rows=10 loops=1)
+    -&gt; Index lookup on pedidos using idx_cliente_criado (cliente_id=1234) (reverse)
+       (actual time=0.0303..0.0309 rows=10 loops=1)</code></pre>
+    <div class="overflow-auto">
+      <table class="striped">
+        <thead><tr><th></th><th>Antes</th><th>Depois</th></tr></thead>
+        <tbody>
+          <tr><td>Linhas lidas</td><td>1.000.000</td><td>10</td></tr>
+          <tr><td>Tempo</td><td>144 ms</td><td>0,03 ms</td></tr>
+          <tr><td>Custo estimado</td><td>100.385</td><td>9,8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>O MySQL vai direto ao cliente, lê o índice de trás para frente e para no décimo pedido. O <code>filesort</code> sumiu, porque a ordem já vem do índice.</p>
+
+    <h2>Por que o MySQL não usa o meu índice?</h2>
+    <p>Às vezes o índice existe, mas o <code>EXPLAIN</code> continua mostrando <code>type: ALL</code>. Estas são causas comuns, todas reproduzidas na mesma tabela.</p>
+
+    <h3>Função aplicada na coluna</h3>
+    <p>Com um índice em <code>criado_em</code>, esta query ainda lê a tabela inteira:</p>
+    <pre><code class="language-sql">SELECT id, total FROM pedidos
+WHERE DATE(criado_em) = '2025-03-10';</code></pre>
+    <p>Esta devolve as mesmas 995 linhas usando o índice:</p>
+    <pre><code class="language-sql">SELECT id, total FROM pedidos
+WHERE criado_em &gt;= '2025-03-10'
+  AND criado_em &lt; '2025-03-11';</code></pre>
+    <div class="overflow-auto">
+      <table class="striped">
+        <thead><tr><th>Filtro</th><th>type</th><th>rows</th><th>Tempo</th></tr></thead>
+        <tbody>
+          <tr><td>Com <code>DATE()</code></td><td>ALL</td><td>996837</td><td>148 ms</td></tr>
+          <tr><td>Com intervalo</td><td>range</td><td>995</td><td>2,3 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Outras causas</h3>
+    <p>Para estes testes, a tabela ganhou uma coluna <code>codigo VARCHAR(20)</code> com índice:</p>
+    <div class="overflow-auto">
+      <table class="striped">
+        <thead><tr><th>Causa</th><th>Lê a tabela inteira</th><th>Usa o índice</th></tr></thead>
+        <tbody>
+          <tr><td>Curinga no início do <code>LIKE</code></td><td><code>codigo LIKE '%999'</code></td><td><code>codigo LIKE '99999%'</code></td></tr>
+          <tr><td>Texto comparado com número</td><td><code>codigo = 1234</code></td><td><code>codigo = '1234'</code></td></tr>
+          <tr><td>Filtro sem a primeira coluna do índice composto</td><td>Só <code>criado_em</code>, com o índice <code>(cliente_id, criado_em)</code></td><td>Filtro que inclui <code>cliente_id</code></td></tr>
+          <tr><td>Filtro que devolve grande parte da tabela</td><td><code>cliente_id &gt; 5000</code></td><td><code>cliente_id &gt; 49900</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>No último caso, o MySQL acerta: quando quase todas as linhas interessam, ler a tabela direto costuma ser mais barato do que passar pelo índice.</p>
+
+    <h3>Por que comparar texto com número perde o índice?</h3>
+    <p>Porque o MySQL precisa converter cada valor da coluna antes de comparar. Em <code>codigo = 1234</code>, a coluna é texto e o valor é número, então os dois lados são comparados como números de ponto flutuante. Vários textos diferentes viram o mesmo número:</p>
+    <div class="overflow-auto">
+      <table class="striped">
+        <thead><tr><th>Filtro</th><th>Valores encontrados</th></tr></thead>
+        <tbody>
+          <tr><td><code>codigo = 1234</code></td><td><code>'1234'</code>, <code>'01234'</code>, <code>' 1234'</code>, <code>'1234.0'</code>, <code>'1234abc'</code></td></tr>
+          <tr><td><code>codigo = '1234'</code></td><td><code>'1234'</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>O índice está em ordem de texto, e esses valores ficam espalhados por ele: <code>'01234'</code> fica perto do começo, longe de <code>'1234'</code>. Como não há um ponto único para buscar, o MySQL lê tudo. Repare que o problema não é só de desempenho: a query também pode devolver linhas erradas.</p>
+    <p>Rode <code>SHOW WARNINGS</code> logo depois do <code>EXPLAIN</code> e o próprio MySQL avisa:</p>
+    <pre><code class="language-text">Cannot use ref access on index 'idx_codigo' due to type or collation conversion on field 'codigo'</code></pre>
+    <p>O contrário não tem esse problema. Em <code>id = '1234'</code>, com <code>id</code> numérico, o MySQL converte só a constante, uma única vez, e usa o índice.</p>
+    <p><strong>Acontece em todas as versões?</strong> Sim, em todas as que testei: 5.7, 8.0, 8.4 e 9.7. É consequência da <a href="https://dev.mysql.com/doc/refman/8.4/en/type-conversion.html" target="_blank" rel="noopener">regra de conversão de tipos</a> do MySQL, não um defeito de uma versão. A solução é passar o valor com o mesmo tipo da coluna, inclusive nos parâmetros enviados pela aplicação.</p>
+
+    <h3>Por que o curinga no início do LIKE perde o índice, e no final não?</h3>
+    <p>Porque o índice guarda os textos em ordem alfabética, da esquerda para a direita, como uma lista telefônica. É fácil achar todos os nomes que começam com "Mou", pois estão juntos. Para achar os que terminam com "ura", é preciso ler a lista inteira.</p>
+    <ul>
+      <li><code>LIKE '99999%'</code>: o começo é conhecido. O MySQL vai direto ao primeiro valor com <code>99999</code> e para quando o prefixo muda (<code>type: range</code>).</li>
+      <li><code>LIKE '%999'</code>: o começo pode ser qualquer um. Não há por onde iniciar a busca, e o MySQL lê a tabela inteira (<code>type: ALL</code>).</li>
+    </ul>
+    <p>Há um meio-termo: se o índice tiver todas as colunas da consulta, como em <code>SELECT id, codigo</code>, o plano mostra <code>type: index</code>. O MySQL lê o índice em vez da tabela, mas ainda o percorre inteiro.</p>
+    <p><strong>É geral ou só da versão mais nova?</strong> É geral: o resultado foi o mesmo no 5.7, 8.0, 8.4 e 9.7. Isso vem da forma como o <a href="https://dev.mysql.com/doc/refman/8.4/en/index-btree-hash.html" target="_blank" rel="noopener">índice B-tree</a> é organizado.</p>
+    <p>Se você precisa buscar pelo final do texto, guarde o valor invertido em uma coluna gerada com índice. Assim, o final vira começo:</p>
+    <pre><code class="language-sql">ALTER TABLE pedidos
+  ADD codigo_invertido VARCHAR(20) AS (REVERSE(codigo)) STORED,
+  ADD INDEX idx_codigo_invertido (codigo_invertido);
+
+SELECT id, total FROM pedidos
+WHERE codigo_invertido LIKE CONCAT(REVERSE('9999'), '%');</code></pre>
+    <p>Essa consulta usou o índice (<code>type: range</code>) nas quatro versões. Em tabelas grandes, planeje o <code>ALTER TABLE</code>, porque criar uma coluna <code>STORED</code> reconstrói a tabela. Para buscar palavras no meio de um texto, avalie um índice <code>FULLTEXT</code>.</p>
+
+    <h2>Checklist para otimizar uma query</h2>
+    <ol>
+      <li>Teste com um volume parecido com o de produção. Com poucas linhas, o plano pode ser outro.</li>
+      <li>Procure <code>type: ALL</code>, <code>key: NULL</code> e <code>Using filesort</code> em tabelas grandes.</li>
+      <li>Monte o índice com as colunas de igualdade primeiro e a de ordenação ou intervalo depois.</li>
+      <li>Compare o antes e o depois com o <code>EXPLAIN ANALYZE</code>.</li>
+      <li>Se a estimativa de linhas estiver longe do real, atualize as estatísticas com <code>ANALYZE TABLE pedidos;</code>.</li>
+      <li>Não crie índices sem necessidade: cada um ocupa espaço e deixa as escritas mais lentas.</li>
+    </ol>
+
+    <h2>Como os testes foram feitos</h2>
+    <p>Os resultados são do MySQL 8.4.9, em um contêiner Docker, com dados fictícios. Os tempos da query principal são da segunda execução e variam conforme a máquina e o cache. As comparações entre versões usaram uma tabela menor, com cerca de 100 mil linhas, no MySQL 5.7.44, 8.0.46, 8.4.9 e 9.7.4. Para saber mais, consulte a <a href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html" target="_blank" rel="noopener">documentação do EXPLAIN</a>.</p>
+  </div>
+</article>

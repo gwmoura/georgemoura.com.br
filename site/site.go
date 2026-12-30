@@ -84,14 +84,16 @@ func setUp() {
 		MyInstance.Use(gorelic.Handler)
 	*/
 	for _, post := range getPosts() {
-		feed.Add(
-			&feeds.Item{
-				Title:       post.Title,
-				Link:        &feeds.Link{Href: absURL(post.Link)},
-				Description: post.Description,
-				Author:      &feeds.Author{Name: authorName, Email: authorEmail},
-				Created:     post.CreatedAt,
-			})
+		item := &feeds.Item{
+			Title:       post.Title,
+			Link:        &feeds.Link{Href: absURL(post.Link)},
+			Description: post.Description,
+			Created:     post.CreatedAt,
+		}
+		if !post.GeneratedByAI {
+			item.Author = &feeds.Author{Name: authorName, Email: authorEmail}
+		}
+		feed.Add(item)
 	}
 }
 
