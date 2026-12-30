@@ -97,6 +97,7 @@ O projeto define funções customizadas disponíveis nos templates:
 - `host`: Retorna domínio do site
 - `env`: Retorna ambiente (production/development)
 - `year`: Retorna o ano atual (usado no rodapé)
+- `assetVersion`: Versão do deploy, usada na URL dos JS (`/js/site.js?v={{assetVersion}}`) para renovar o cache
 - `hasString`: Verifica se string contém substring
 
 Exemplo de uso em templates:

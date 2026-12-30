@@ -1,12 +1,14 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"html/template"
 	"io/ioutil"
 	"log"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -35,6 +37,12 @@ var Env = template.FuncMap{"env": func() string { return env() }}
 
 // Year - current year, used in the footer
 var Year = template.FuncMap{"year": func() int { return time.Now().Year() }}
+
+// AssetVersion - versão na URL dos arquivos JS, para renovar o cache a cada deploy
+var AssetVersion = template.FuncMap{"assetVersion": func() string { return assetVersion }}
+
+// O App Engine define GAE_VERSION com um valor novo a cada deploy; fora dele, usa a hora em que o servidor subiu
+var assetVersion = cmp.Or(os.Getenv("GAE_VERSION"), strconv.FormatInt(time.Now().Unix(), 10))
 
 // SEOFuncs - meta tags e dados estruturados do layout
 var SEOFuncs = template.FuncMap{"seo": seo}
@@ -65,7 +73,7 @@ func setUp() {
 	MyInstance.Use(render.Renderer(render.Options{
 		Layout:     "layout",
 		Extensions: []string{".tmpl", ".html"},
-		Funcs:      []template.FuncMap{AssetsHost, Host, hasString, Env, Year, SEOFuncs},
+		Funcs:      []template.FuncMap{AssetsHost, Host, hasString, Env, Year, AssetVersion, SEOFuncs},
 	}))
 	MyInstance.Use(func(res http.ResponseWriter, req *http.Request) {
 		res.Header().Set("Cache-Control", "public, max-age=3600")

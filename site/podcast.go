@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -36,6 +37,7 @@ type PodcastApp struct {
 type PodcastEpisode struct {
 	Title       string
 	Description string
+	Notes       template.HTML // notas completas (content:encoded), com a minutagem
 	AudioURL    string
 	GUID        string
 	PublishedAt time.Time
@@ -79,6 +81,7 @@ type podcastImage struct {
 type podcastItem struct {
 	Title       string           `xml:"title"`
 	Description string           `xml:"description"`
+	Content     string           `xml:"http://purl.org/rss/1.0/modules/content/ encoded"`
 	Enclosure   podcastEnclosure `xml:"enclosure"`
 	GUID        string           `xml:"guid"`
 	PubDate     string           `xml:"pubDate"`
@@ -169,6 +172,8 @@ func parsePodcastRSS(data []byte, feedURL string) (PodcastPage, error) {
 		episodes = append(episodes, PodcastEpisode{
 			Title:       strings.TrimSpace(item.Title),
 			Description: strings.TrimSpace(item.Description),
+			// O feed é um arquivo do próprio repositório, por isso o HTML é confiável
+			Notes:       template.HTML(linkPodcastTimestamps(strings.TrimSpace(item.Content), strings.TrimSpace(item.Enclosure.URL))),
 			AudioURL:    strings.TrimSpace(item.Enclosure.URL),
 			GUID:        strings.TrimSpace(item.GUID),
 			PublishedAt: pub,
@@ -193,6 +198,27 @@ func parsePodcastRSS(data []byte, feedURL string) (PodcastPage, error) {
 		Apps:         podcastSubscribeApps(feedURL),
 		Episodes:     episodes,
 	}, nil
+}
+
+// Minutagem no início de um item de lista: "<li>03:58 " ou "<li>1:02:03 "
+var podcastTimestamp = regexp.MustCompile(`<li>(?:(\d{1,2}):)?(\d{1,2}):(\d{2}) `)
+
+// linkPodcastTimestamps transforma a minutagem das notas em links. O site.js usa
+// data-seek para saltar no player; sem JavaScript, o link abre o áudio no instante (#t=)
+func linkPodcastTimestamps(notes, audioURL string) string {
+	if audioURL == "" {
+		return notes
+	}
+	return podcastTimestamp.ReplaceAllStringFunc(notes, func(match string) string {
+		parts := podcastTimestamp.FindStringSubmatch(match)
+		hours, _ := strconv.Atoi(parts[1]) // vazio vira 0
+		mins, _ := strconv.Atoi(parts[2])
+		secs, _ := strconv.Atoi(parts[3])
+		total := hours*3600 + mins*60 + secs
+		label := strings.TrimSpace(strings.TrimPrefix(match, "<li>"))
+		return fmt.Sprintf(`<li><a href="%s#t=%d" data-seek="%d" aria-label="Ouvir a partir de %s">%s</a> `,
+			template.HTMLEscapeString(audioURL), total, total, label, label)
+	})
 }
 
 func podcastSubscribeApps(feedURL string) []PodcastApp {

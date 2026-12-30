@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Deploy de Segunda com George Moura</title>
     <link>https://georgemoura.com.br/podcast/</link>
     <atom:link href="https://georgemoura.com.br/podcast/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Se atualize tomando um cafezinho. Toda segunda de manhã, George Moura e Alice conversam sobre as newsletters técnicas da semana — Ruby, Python, Go, PHP, carreira e engenharia de software — primeiro o panorama geral, depois os detalhes e o porquê de cada assunto importar.</description>
+    <description>Se atualize tomando um cafezinho. Toda segunda de manhã, George Moura e Alice conversam sobre as principais newsletters técnicas da semana: Ruby, Python, Go, PHP e JavaScript, além de bancos de dados, segurança, inteligência artificial, carreira e engenharia de software. Cada episódio começa pela tese da semana, passa pelos detalhes de cada newsletter e termina com três ideias para guardar.</description>
     <language>pt-BR</language>
     <copyright>George Moura</copyright>
     <itunes:author>George Moura</itunes:author>
-    <itunes:summary>Se atualize tomando um cafezinho. Toda segunda de manhã, George Moura e Alice conversam sobre as newsletters técnicas da semana — Ruby, Python, Go, PHP, carreira e engenharia de software.</itunes:summary>
+    <itunes:summary>Se atualize tomando um cafezinho. Toda segunda de manhã, George Moura e Alice resumem as newsletters técnicas da semana: a tese, os detalhes e três ideias para guardar.</itunes:summary>
     <itunes:owner>
       <itunes:name>George Moura</itunes:name>
     </itunes:owner>
@@ -23,8 +23,23 @@
     <itunes:type>episodic</itunes:type>
     <item>
       <title>Deploy de Segunda com George Moura — se atualize tomando um cafezinho · episódio 2026-W53</title>
-      <description>O gargalo mudou de lugar: não é mais escrever código, é supervisionar, validar e decidir. George e Alice passam pelas newsletters da semana — SRE Weekly, JavaScript Weekly, ByteByteGo, Latent Space, tl;dr sec, Postgres Weekly e PHP Weekly — incluindo os incidentes de supervisão de agentes, a falha crítica de JSON no Node 26 e o fim de vida do PHP 8.2 em 31 de dezembro.</description>
-      <itunes:summary>O gargalo agora é supervisionar, validar e decidir. Inclui a falha crítica de JSON no Node 26 e o fim de vida do PHP 8.2 em 31 de dezembro.</itunes:summary>
+      <description>O gargalo mudou de lugar: não é mais escrever código, é supervisionar, validar e decidir. Na última segunda-feira do ano, George e Alice falam dos incidentes de supervisão de agentes na OpenAI, na Anthropic e na Thinking Machines, da fadiga de decisão de quem revisa código de IA, da falha crítica de JSON no Node 26 e das retrospectivas de JavaScript e Postgres. Tem também os prazos do PHP 8.2, que chega ao fim da vida em 31 de dezembro, e do Laravel 12.</description>
+      <content:encoded><![CDATA[
+        <p>O gargalo mudou de lugar: não é mais escrever código, é supervisionar, validar e decidir. Na última segunda-feira do ano, George e Alice falam dos incidentes de supervisão de agentes na OpenAI, na Anthropic e na Thinking Machines, da fadiga de decisão de quem revisa código de IA, da falha crítica de JSON no Node 26 e das retrospectivas de JavaScript e Postgres. Tem também os prazos do PHP 8.2, que chega ao fim da vida em 31 de dezembro, e do Laravel 12.</p>
+        <p><strong>Neste episódio</strong></p>
+        <ul>
+          <li>00:26 A tese da semana: supervisionar virou o gargalo</li>
+          <li>03:58 SRE Weekly: fadiga de decisão, processos que só acumulam e plantão</li>
+          <li>05:47 JavaScript Weekly: TypeScript 7.1, Rollup 5 e a retrospectiva de 2026</li>
+          <li>07:17 ByteByteGo: como escolher um banco de dados e fusão de modelos</li>
+          <li>08:45 Latent Space: modelos que trapaceiam e o futuro da revisão de código</li>
+          <li>11:00 tl;dr sec: agentes caçando vulnerabilidades</li>
+          <li>12:00 Postgres Weekly: o ano do Postgres 19</li>
+          <li>12:50 PHP Weekly: fim do PHP 8.2, Laravel 12 e idempotência em notas fiscais</li>
+          <li>14:18 Três ideias para guardar</li>
+        </ul>
+      ]]></content:encoded>
+      <itunes:summary>O gargalo agora é supervisionar, validar e decidir. Incidentes com agentes de IA, falha crítica no Node 26, o ano do JavaScript e do Postgres e o fim do PHP 8.2.</itunes:summary>
       <guid isPermaLink="false">deploy-de-segunda-2026-w53</guid>
       <pubDate>Mon, 28 Dec 2026 08:00:00 -0300</pubDate>
       <enclosure url="https://storage.googleapis.com/george-moura-site.appspot.com/podcast/episodios/2026-w53.mp3" length="14832997" type="audio/mpeg"/>
@@ -34,10 +49,25 @@
     </item>
     <item>
       <title>Deploy de Segunda com George Moura — se atualize tomando um cafezinho · episódio 2026-W52</title>
-      <description>Em 2026 os agentes aprenderam a escrever código; em 2027 o trabalho é provar que ele merece ir para produção. George e Alice passam pelas newsletters da semana — Python, Go, PHP, Ruby, engenharia de software, frontend, nuvem e carreira — incluindo o fim de vida do PHP 8.2 em 31 de dezembro e o fim das correções de segurança do Laravel 12 em fevereiro de 2027.</description>
-      <itunes:summary>Em 2026 os agentes aprenderam a escrever código; em 2027 o trabalho é provar que ele merece produção. Inclui o fim de vida do PHP 8.2 em 31 de dezembro.</itunes:summary>
+      <description>Em 2026 os agentes aprenderam a escrever código; em 2027 o trabalho é provar que ele merece ir para produção. George e Alice falam das regras do Go para contribuições com IA, das vulnerabilidades críticas no orjson, do período de espera do Bundler para gems novas e do revisor de código por IA testado em 100 pull requests do PHP. Tem também o fim da vida do PHP 8.2, o prazo do Laravel 12, o Ruby 4.1 e o avanço dos modelos abertos.</description>
+      <content:encoded><![CDATA[
+        <p>Em 2026 os agentes aprenderam a escrever código; em 2027 o trabalho é provar que ele merece ir para produção. George e Alice falam das regras do Go para contribuições com IA, das vulnerabilidades críticas no orjson, do período de espera do Bundler para gems novas e do revisor de código por IA testado em 100 pull requests do PHP. Tem também o fim da vida do PHP 8.2, o prazo do Laravel 12, o Ruby 4.1 e o avanço dos modelos abertos.</p>
+        <p><strong>Neste episódio</strong></p>
+        <ul>
+          <li>00:24 A tese da semana: provar que o código merece produção</li>
+          <li>03:48 Python Weekly: orjson, CI em 15 segundos e Python 3.15</li>
+          <li>05:53 Golang Weekly: contribuições com IA, Go 1.28 e criptografia pós-quântica</li>
+          <li>07:06 PHP Weekly: fim do PHP 8.2 e correções de segurança</li>
+          <li>09:07 Laravel 12, State of PHP 2026 e o revisor de código por IA</li>
+          <li>11:09 Ruby Weekly: Ruby 4.1, Spinel, ZJIT e Ractors</li>
+          <li>12:47 The Pragmatic Engineer: modelos abertos e agentes no time</li>
+          <li>14:50 Frontend, Heroku, iMasters e Alura: certificados, criptografia e carreira</li>
+          <li>16:46 Três ideias para guardar</li>
+        </ul>
+      ]]></content:encoded>
+      <itunes:summary>Em 2027, o trabalho é provar que o código dos agentes merece produção. Regras do Go para IA, falhas no orjson, prazos do PHP 8.2 e do Laravel 12 e o ano do Ruby.</itunes:summary>
       <guid isPermaLink="false">deploy-de-segunda-2026-w52</guid>
-      <pubDate>Thu, 25 Dec 2026 12:00:00 -0300</pubDate>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 -0300</pubDate>
       <enclosure url="https://storage.googleapis.com/george-moura-site.appspot.com/podcast/episodios/2026-w52.mp3" length="17338662" type="audio/mpeg"/>
       <itunes:duration>18:04</itunes:duration>
       <itunes:explicit>false</itunes:explicit>

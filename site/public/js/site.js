@@ -114,3 +114,31 @@
     });
   });
 })();
+
+// Podcast: links com data-seek="segundos" levam o player do episódio àquele instante
+(function () {
+  document.querySelectorAll('.podcast-episode').forEach(function (episode) {
+    var audio = episode.querySelector('audio');
+    if (!audio) return;
+    var target = 0;
+
+    // Com preload="none" só dá para saltar depois que os metadados carregam
+    function seek() { audio.currentTime = target; }
+
+    episode.querySelectorAll('[data-seek]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return; // abrir em outra aba
+        event.preventDefault();
+        target = Number(link.getAttribute('data-seek'));
+        document.querySelectorAll('.podcast-episode audio').forEach(function (other) {
+          if (other !== audio) other.pause();
+        });
+        audio.removeEventListener('loadedmetadata', seek);
+        if (audio.readyState > 0) seek();
+        else audio.addEventListener('loadedmetadata', seek, { once: true });
+        var playing = audio.play();
+        if (playing) playing.catch(function () {});
+      });
+    });
+  });
+})();

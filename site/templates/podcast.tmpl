@@ -43,7 +43,7 @@
               {{if .Duration}}<span>{{.Duration}}</span>{{end}}
             </p>
           </header>
-          {{if .Description}}<p>{{.Description}}</p>{{end}}
+          {{if .Notes}}<div class="podcast-notes">{{.Notes}}</div>{{else if .Description}}<p>{{.Description}}</p>{{end}}
           {{if .AudioURL}}
             <audio controls preload="none" src="{{.AudioURL}}">
               Seu navegador não suporta reprodução de áudio. <a href="{{.AudioURL}}" target="_blank" rel="noopener">Baixar episódio</a>.

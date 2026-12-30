@@ -99,7 +99,7 @@ func TestFerramentasScripts(t *testing.T) {
 			t.Fatalf("Script of tool %v not found: %v", tool.FriendlyId, err)
 		}
 		response := DoRequest("GET", tool.Link)
-		if !strings.Contains(response.Body.String(), `<script src="`+script+`">`) {
+		if !strings.Contains(response.Body.String(), `<script src="`+script+`?v=`+assetVersion+`">`) {
 			t.Fatalf("Page %v did not load %v", tool.Link, script)
 		}
 	}

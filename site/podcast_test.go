@@ -8,7 +8,8 @@ import (
 
 const samplePodcastRSS = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
-     xmlns:atom="http://www.w3.org/2005/Atom">
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>Deploy de Segunda com George Moura</title>
   <description>Se atualize tomando um cafezinho.</description>
@@ -24,6 +25,7 @@ const samplePodcastRSS = `<?xml version="1.0" encoding="UTF-8"?>
   <item>
     <title>Episódio 2</title>
     <description>Segundo episódio.</description>
+    <content:encoded><![CDATA[<ul><li>00:24 A tese</li></ul>]]></content:encoded>
     <enclosure url="https://example.com/ep2.mp3" length="2000" type="audio/mpeg"/>
     <guid isPermaLink="false">ep-2</guid>
     <pubDate>Fri, 25 Dec 2026 22:17:48 +0000</pubDate>
@@ -60,8 +62,26 @@ func TestParsePodcastRSS(t *testing.T) {
 	if page.Episodes[0].AudioURL != "https://example.com/ep2.mp3" {
 		t.Fatalf("unexpected audio URL: %q", page.Episodes[0].AudioURL)
 	}
+	if page.Episodes[0].Notes != `<ul><li><a href="https://example.com/ep2.mp3#t=24" data-seek="24" aria-label="Ouvir a partir de 00:24">00:24</a> A tese</li></ul>` {
+		t.Fatalf("unexpected notes: %q", page.Episodes[0].Notes)
+	}
+	// sem content:encoded, a página usa a descrição
+	if page.Episodes[1].Notes != "" || page.Episodes[1].Description != "Primeiro episódio." {
+		t.Fatalf("unexpected notes/description: %q / %q", page.Episodes[1].Notes, page.Episodes[1].Description)
+	}
 	if len(page.Apps) == 0 {
 		t.Fatal("expected subscribe apps to be populated")
+	}
+}
+
+func TestLinkPodcastTimestamps(t *testing.T) {
+	got := linkPodcastTimestamps("<li>1:02:03 Fim às 10:30</li>", "https://example.com/a.mp3")
+	want := `<li><a href="https://example.com/a.mp3#t=3723" data-seek="3723" aria-label="Ouvir a partir de 1:02:03">1:02:03</a> Fim às 10:30</li>`
+	if got != want {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+	if got := linkPodcastTimestamps("<li>00:24 A tese</li>", ""); got != "<li>00:24 A tese</li>" {
+		t.Fatalf("sem áudio não deveria criar link: %q", got)
 	}
 }
 
@@ -101,6 +121,8 @@ func TestPodcastRouteAndFeed(t *testing.T) {
 			"https://storage.googleapis.com/george-moura-site.appspot.com/podcast/capa.jpg",
 			"https://storage.googleapis.com/george-moura-site.appspot.com/podcast/episodios/2026-w52.mp3",
 			"18:04",
+			`data-seek="24" aria-label="Ouvir a partir de 00:24">00:24</a> A tese da semana`,
+			`src="/js/site.js?v=` + assetVersion + `"`,
 			"Apple Podcasts",
 			"Pocket Casts",
 			"Overcast",
